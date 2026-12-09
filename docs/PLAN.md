@@ -14,4 +14,5 @@ Each phase ends with something you can see in the emulator. Test discs are alway
 ## Open decisions for the user
 1. Name spellings (VF-X2 has no English release: official Macross romanizations? e.g. Syun Tohma, Suzie Newtlet
    as printed in the game's own cards).
-2. Release repository name (suggest github.com/shadwolf-labs/macrossvfx2-psx1-en).
+## Decided by the user
+- 2026-12-08 Release repository: https://github.com/shadwolf-labs/macrossvfx2-psx1-en (publish only when the user says so).

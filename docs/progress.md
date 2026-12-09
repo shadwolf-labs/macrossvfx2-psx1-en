@@ -8,4 +8,4 @@ Learned: no Shift-JIS text (all Japanese is pictures); Japanese pictures = missi
 memory-card messages; VOICE.XA is ~2 h of voiced story/radio with no text found -> voice subtitles are the main job.
 Next: rebuild-identical disc test (build_disc.py from Macross Plus, check for a program file table); boot in
 Redux and walk the game (where voices play, whether any subtitles exist); split VOICE.XA and run Whisper.
-For the user: name spellings; repo name.
+For the user: name spellings.

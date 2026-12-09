@@ -26,7 +26,7 @@ finished Macross Plus translation (`..\Macross Plus PSX\`, the closest model) an
 - Whole script in script/VFX2_script.xlsx (Japanese, English, where it's used) - not in git (holds game text).
 - Git: user shadwolf-labs, email 344594856+shadwolf-labs@users.noreply.github.com. Commit after each working step.
   Disc files and anything extracted from them (work/, captures/, test discs, states) stay out of git.
-- Release: xdelta patch against the Redump .bin, public repo under shadwolf-labs (name to confirm), README with
+- Release: xdelta patch against the Redump .bin, public repo github.com/shadwolf-labs/macrossvfx2-psx1-en, README with
   title-screen screenshots, v1.0 - only when the user says the game is done.
 - Reviews: at most two scenes at a time; a whole group's pending changes reviewed together; jumps or save states
   (test builds only) for each scene; cutscenes first, then gameplay; log feedback in REVIEW_LOG.md.
