@@ -1,0 +1,7 @@
+*.bin
+*.cue
+work/
+captures/
+test_*/
+script/*.xlsx
+__pycache__/

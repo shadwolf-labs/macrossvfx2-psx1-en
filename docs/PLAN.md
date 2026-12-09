@@ -1,0 +1,17 @@
+# Plan
+
+Each phase ends with something you can see in the emulator. Test discs are always new copies.
+
+1. **Survey** (started 2026-12-08): files, pictures, voices, movies (NOTES.md).
+2. **Tooling**: rebuilt disc identical to the original; one English picture on screen (briefing panel).
+3. **Script dump**: every Japanese picture cut into lines; VOICE.XA, OP.STR, INTMISON.STR transcribed (Whisper,
+   3 models) and checked; matched to where each clip plays.
+4. **Pictures**: briefings, plane descriptions, memory-card messages, anything else.
+5. **Voice subtitles**: story scenes, briefings, in-mission radio (our own drawing code, hooked on XA playback).
+6. **Movie subtitles** (if the movies have speech). Title-screen credit. Staff roll, if any.
+7. **Whole-game checks** (memory, CD speeds, DuckStation + Redux, play-through), then **release** when you say.
+
+## Open decisions for the user
+1. Name spellings (VF-X2 has no English release: official Macross romanizations? e.g. Syun Tohma, Suzie Newtlet
+   as printed in the game's own cards).
+2. Release repository name (suggest github.com/shadwolf-labs/macrossvfx2-psx1-en).
