@@ -17,7 +17,8 @@ finished Macross Plus translation (`..\Macross Plus PSX\`, the closest model) an
 - Never modify the original .bin/.cue (in this folder). Every test disc is a new copy.
 - Only translation-related changes to the game.
 - Must work on a real PlayStation and at different CD speeds: no emulator-only tricks; respect timing and memory limits.
-- Names: to be decided with the user (docs/PLAN.md).
+- Names: the game's own English spellings where it prints them (Syun Tohma, Suzie Newtlet ...), else the usual
+  Macross romanizations (user, 2026-12-08).
 - "Translation by shadwolf-labs" on the title screen.
 - Subtitle all voiced speech (movies and in-game voice), not song lyrics, no title card for songs. If our text
   overlaps the game's own text, put a black box behind ours rather than moving it. Staff credits: English on a
