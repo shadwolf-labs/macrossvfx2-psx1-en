@@ -1,0 +1,57 @@
+# One-line messages in line sheets (240x252 4-bit pictures, one message per 12-px row; tools/linepics.py).
+# The English stays within the width of the Japanese line (the game may show only that much).
+# Memory card: DATA00/IMAGE040.TIX blocks 7 and 9 (block 9 rows 12-20 are "ダミー" dummies: unused, unchanged).
+# Controller calibration: SYSTEM/ADJUST.TIX block 3.
+file	block	row	english
+DATA00/IMAGE040.TIX	7	0	Card not formatted. Format it now?
+DATA00/IMAGE040.TIX	7	1	Formatting memory card...
+DATA00/IMAGE040.TIX	7	2	Do not remove the memory card.
+DATA00/IMAGE040.TIX	7	3	Memory card formatted.
+DATA00/IMAGE040.TIX	7	4	Could not format the memory card.
+DATA00/IMAGE040.TIX	7	5	Format again?
+DATA00/IMAGE040.TIX	7	6	The data is damaged. Delete it?
+DATA00/IMAGE040.TIX	7	7	Deleting data...
+DATA00/IMAGE040.TIX	7	8	Do not remove the memory card.
+DATA00/IMAGE040.TIX	7	9	Data deleted.
+DATA00/IMAGE040.TIX	7	10	Saving data...
+DATA00/IMAGE040.TIX	7	11	Do not remove the memory card.
+DATA00/IMAGE040.TIX	7	12	Save again?
+DATA00/IMAGE040.TIX	7	13	Checking memory card...
+DATA00/IMAGE040.TIX	7	14	Do not remove the memory card.
+DATA00/IMAGE040.TIX	7	15	No memory card inserted.
+DATA00/IMAGE040.TIX	7	16	Check failed.
+DATA00/IMAGE040.TIX	7	17	The memory card was changed.
+DATA00/IMAGE040.TIX	7	18	No data on the memory card.
+DATA00/IMAGE040.TIX	7	19	No free blocks on the memory card.
+DATA00/IMAGE040.TIX	7	20	Check failed.
+DATA00/IMAGE040.TIX	9	0	Save your data?
+DATA00/IMAGE040.TIX	9	1	Please choose a slot.
+DATA00/IMAGE040.TIX	9	2	Save to which slot?
+DATA00/IMAGE040.TIX	9	3	Data saved.
+DATA00/IMAGE040.TIX	9	4	Load which slot?
+DATA00/IMAGE040.TIX	9	5	Data loaded.
+DATA00/IMAGE040.TIX	9	6	Save here. Is that OK?
+DATA00/IMAGE040.TIX	9	7	Overwrite this data. OK?
+DATA00/IMAGE040.TIX	9	8	Load this data. OK?
+DATA00/IMAGE040.TIX	9	9	Continue?
+DATA00/IMAGE040.TIX	9	10	Load your data?
+DATA00/IMAGE040.TIX	9	11	Leave the save screen. Is that OK?
+SYSTEM/ADJUST.TIX	3	0	Controller Setup
+SYSTEM/ADJUST.TIX	3	1	Calibration
+SYSTEM/ADJUST.TIX	3	2	Analog joystick connected.
+SYSTEM/ADJUST.TIX	3	3	Analog controller connected.
+SYSTEM/ADJUST.TIX	3	4	Other controller connected.
+SYSTEM/ADJUST.TIX	3	5	No controller connected!
+SYSTEM/ADJUST.TIX	3	6	Stick range
+SYSTEM/ADJUST.TIX	3	7	Input range
+SYSTEM/ADJUST.TIX	3	8	Center fix
+SYSTEM/ADJUST.TIX	3	9	Dead zone
+SYSTEM/ADJUST.TIX	3	10	Turn the stick all the way round.
+SYSTEM/ADJUST.TIX	3	11	Let go of the stick and press the
+SYSTEM/ADJUST.TIX	3	12	Circle button.
+SYSTEM/ADJUST.TIX	3	13	Please connect a controller
+SYSTEM/ADJUST.TIX	3	14	to port 1.
+SYSTEM/ADJUST.TIX	3	15	Set the center dead zone.
+SYSTEM/ADJUST.TIX	3	16	L1:Smaller R1:Larger
+SYSTEM/ADJUST.TIX	3	17	Setup complete.
+SYSTEM/ADJUST.TIX	3	18	START:Exit

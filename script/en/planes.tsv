@@ -1,0 +1,12 @@
+# Fighter select plane descriptions: DATA00/IMAGE020.TIX block, English (tools/planepics.py; the game shows only x 0..~136, text x 11..128, y 15..69)
+block	english
+191	A fully overhauled version of an old design. Its specs trail current machines, but it is nimble and easy to handle. Now deployed as a trainer.
+193	The most widely deployed VF today. Its balanced design is known for easy handling, and it adapts to any kind of mission.
+195	A stealth VF. Not very agile, but heavy armor and strong weapons make up for it. Suited to fewer missions, yet very survivable in combat.
+197	Top-class agility, but it demands equal skill from its pilot. Unlike the general-issue F type, it returns to a prototype design that puts agility first.
+199	A VF built with the full use of Zentradi technology. Control-system problems keep it from its limits, but it is an ideal, well-balanced machine.
+201	As an attacker, agility was no priority and it is weak in dogfights. But it is stable and heavily armed, which makes it easy to handle.
+203	A large variable bomber, used for long-range solo bombing and for city suppression by small units. Its firepower and armor dominate on the ground.
+205	Add-on armor for the VF-1, made to cover its limits in armor and firepower as a Battroid. Now used only for special missions or emergencies.
+207	Add-on armor for the VF-11. It covers the VF's limits in armor and firepower for a wider range of situations. Less able to transform, but huge firepower.
+209	A fully overhauled version of an old design. Its specs trail current machines, but it is nimble and easy to handle. Now deployed as a trainer.

@@ -94,7 +94,16 @@ developer UNiT (logos in DATA00/IMAGE000.TIX).
 - Memory card messages: DATA00/IMAGE040.TIX blocks 7 and 9, 240x252 4-bit, one message per ~11.5 px line
   (22 lines each; block 9 ends with "ダミー" filler lines).
 - Controller calibration: SYSTEM/ADJUST.TIX block 3 (240x252, ~20 lines).
-- "Personal Data" joke lines (romanized Japanese): DATA00/DEMO/DEMO00_2.TIX picture 0 (320x240 16-bit).
+- "Personal Data" joke lines (romanized Japanese): DATA00/DEMO/DEMO00_2.TIX picture 0 (block 1, 320x240 8-bit, palette block 0).
+- English pictures (2026-12-10, all shown in Redux on test_t06_pics): tools/brfpics.py (31 briefing pages,
+  script/en/briefings.txt), tools/planepics.py (planes.tsv), tools/linepics.py (lines.tsv: card + calibration),
+  tools/personalpic.py (personal.txt); tools/allpics.py gathers them for build_disc. Real placeholder pages: 4
+  (MSN01 b15/b17, MSN06 b09/b11), so 31 real pages.
+- Fighter select shows only x 0..~136 of the 288-wide plane picture (the ARMAMENT half is shown elsewhere), so
+  the English blurb must stay inside x 11..128. The small header (y 9..14) is partly covered by a banner (original).
+- Menu paths (Redux, title.sstate): START, then menus are side by side; OPTION > CALIB = calibration screen
+  (digital pad shows "Other controller connected"); GAME START > LOAD GAME > YES = "No memory card inserted".
+  States captures/t06m/optmenu.sstate (OPTION menu), captures/t06m2/topmenu.sstate (GAME START selected).
 - Trial-version leftovers, probably never shown: DATA00/IMAGE000.TIX "NOTICE!" text; SYSTEM/SOON.TIX
   "1999 夏 発売予定 / 価格未定 / Coming Soon!!". Check whether the program ever loads SOON.TIX (name not in the
   strings seen so far) before translating them.

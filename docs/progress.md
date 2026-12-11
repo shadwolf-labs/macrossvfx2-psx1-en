@@ -22,3 +22,16 @@ the first frame after a state load (set them at frame 30).
 Next: Whisper on all 414 clips with 3 models (running), merge; log clip numbers for every scene while walking
 the game; cut every Japanese picture into lines for the script sheet.
 Decided (user): translate the "Personal Data" joke lines too.
+
+## 2026-12-10 (later) All Japanese pictures in English
+Finished: English for every picture with Japanese that the game shows: 31 mission briefing pages, 10 plane
+descriptions (fighter select), 33 memory-card messages, 19 calibration-screen lines, the "Personal Data" joke.
+Each is drawn by a tool from a text file in script/en/ (edit the text, rerun) and gathered by tools/allpics.py.
+Test disc test_t06_pics: checked in Redux - Personal Data screen, mission 1 briefing pages, fighter select,
+controller calibration, load screen ("Load your data?", "No memory card inserted.") all show the English.
+Script sheet now has a Pictures tab. "Tonhughes" changed to "Don Hughes" everywhere.
+Learned: fighter select shows only the left ~136 px of the plane picture (first try was cut off; fixed).
+Not checked in game yet: briefing pages of missions 2-14 (only seen as pictures), the other planes' blurbs, save
+messages. These are plain picture swaps (no new code), so DuckStation is not needed for them.
+Next: the voice-subtitle drawing code (hook at $8001A824), then the title credit and movie subtitles.
+For the user: the 2049 line of the Personal Data joke is barely legible in the original; it is a loose reading.

@@ -5,6 +5,8 @@ Sheets:
 - Voices: every voice clip (VOICE.XA, tools/voiceclips.py) cut into subtitle cues: clip, channel, where it plays
   (as far as known), start/end (s from the clip start), Japanese (checked Whisper draft, work/voices_ja.tsv),
   English (script/en/voices.tsv, the text that goes into the game), note ("?" = check by ear).
+- Pictures: English text drawn into the game's pictures (briefing pages, plane descriptions, memory card and
+  calibration messages, Personal Data joke), from script/en/*.txt/.tsv. The Japanese is only in the pictures.
 - Notes: how to read the sheet.
 """
 import csv
@@ -71,11 +73,29 @@ def main():
         if j["note"].startswith("?"):
             for c in ws[ws.max_row]:
                 c.fill = flag
+    pics = sheet(wb, "Pictures", ["Screen", "File", "Picture", "English"], [22, 26, 12, 100])
+    import brfpics, linepics, personalpic, planepics
+    for pg in brfpics.pages():
+        txt = "\n".join(l[2:] if l[:2] in ("# ", "~ ") else l for l in pg["lines"]
+                        if not l.startswith(("keep ", "at ")))
+        pics.append(["Mission briefing", f"DATA00/BRF/{pg['file']}.TIX", f"block {pg['block']}", txt])
+    for b, t in sorted(planepics.texts().items()):
+        pics.append(["Fighter select", "DATA00/IMAGE020.TIX", f"block {b}", t])
+    for (f, b), rows in sorted(linepics.entries().items()):
+        what = "Controller calibration" if "ADJUST" in f else "Memory card"
+        for r, t in sorted(rows.items()):
+            pics.append([what, f, f"block {b} row {r}", t])
+    for e in personalpic.entries():
+        pics.append(["Personal Data (joke)", "DATA00/DEMO/DEMO00_2.TIX", "picture 0", e[0] + "  " + " ".join(e[1:])])
+    for row in pics.iter_rows(min_row=2):
+        for c in row:
+            c.alignment = wrap
     notes = sheet(wb, "Notes", ["About this sheet"], [120])
     for t in ["Voices: one row per subtitle. Times are seconds from the start of the clip.",
               "Japanese = speech recognition (3 Whisper models) corrected by reading; not yet checked by ear.",
               "Yellow rows (Note starting with ?) = unsure what is said: please listen to work/audio/clips/vNNN_cCC.wav.",
-              "English = the text that will appear in the game (script/en/voices.tsv). Names: docs/glossary.md."]:
+              "English = the text that will appear in the game (script/en/voices.tsv). Names: docs/glossary.md.",
+              "Pictures: English drawn into pictures; edit script/en/briefings.txt, planes.tsv, lines.tsv, personal.txt."]:
         notes.append([t])
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     wb.save(OUT)
