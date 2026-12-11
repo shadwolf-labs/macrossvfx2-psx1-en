@@ -35,3 +35,19 @@ Not checked in game yet: briefing pages of missions 2-14 (only seen as pictures)
 messages. These are plain picture swaps (no new code), so DuckStation is not needed for them.
 Next: the voice-subtitle drawing code (hook at $8001A824), then the title credit and movie subtitles.
 For the user: the 2049 line of the Personal Data joke is barely legible in the original; it is a loose reading.
+
+## 2026-12-10 (later) Voice subtitles working
+Finished: subtitles for every voice clip (1,825 lines) drawn by the game itself (tools/voicesubs.py): a new file
+SYSTEM/SUBTITLE.BIN (code + text) loaded into unused memory by the game's own loader; timing follows the CD
+position of the playing clip. tools/build_disc.py can add new files. DuckStation driver (tools/ds_gdb.py,
+tools/ds_check.py, from Cosmowarrior Zero) adapted: button presses work through the pad buffer.
+Checked: test_t09_subs in Redux (captures/t08, same code) and DuckStation (captures/ds09): story scene 1,
+Personal Data, mission 1 briefing, fighter select, intro and flight lines in time with the voices, black box
+behind; no damage to the game's graphics (borrowed VRAM strip restored).
+Learned: the game's fixed memory ends at $801E0A24, no heap; libgpu queues Load/StoreImage with DrawOTag.
+Didn't work: first DuckStation pad breakpoint ($80018F54) is never run; the real read is $8001894C.
+Not checked yet: free RAM / stack depth in missions 2-15 (only mission 1 seen); subtitles in later missions.
+Next: walk later missions (or save states) to check RAM and subtitles; title credit "Translation by
+shadwolf-labs"; movies (OP.STR, INTMISON.STR) - speech?; staff roll; list of uncertain lines for the user.
+For the user: in flight the subtitle box covers part of the HUD (THRUST number, weapon list) while a line
+shows - keep the box (rule), or move flight lines higher without a box?
