@@ -101,7 +101,7 @@ def main():
     notes = sheet(wb, "Notes", ["About this sheet"], [120])
     for t in ["Voices: one row per subtitle. Times are seconds from the start of the clip.",
               "Japanese = speech recognition (3 Whisper models) corrected by reading; not yet checked by ear.",
-              "Yellow rows (Note starting with ?) = unsure what is said: please listen to work/audio/clips/vNNN_cCC.wav.",
+              "Yellow rows (Note starting with ?) = unsure what is said (settled by re-hearing with 6 speech models: tools/rehear.py).",
               "English = the text that will appear in the game (script/en/voices.tsv). Names: docs/glossary.md.",
               "Movies: OP.STR (opening) and INTMISON.STR; times are seconds from the movie start (script/en/movies.tsv).",
               "Title screen: 'Translation by shadwolf-labs' drawn into the title background (tools/titlepic.py).",

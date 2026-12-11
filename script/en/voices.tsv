@@ -194,7 +194,7 @@ clip	start	end	english
 58	3.70	4.92	Leave it to me!
 58	5.10	7.36	Stay sharp! There are still enemies left!
 59	0.90	4.40	Enough! You useless coward! I'll do it!
-59	5.40	7.54	You take out the remaining VA-3s!
+59	5.40	7.54	You take out the rest of them!
 59	8.10	9.88	R-Roger...
 60	0.90	2.60	Hey, cherry. You okay?
 60	3.10	4.40	You're the one to ask, Major.
@@ -262,7 +262,7 @@ clip	start	end	english
 78	0.60	2.56	180 until fold.
 78	3.20	4.90	Almost there! Hold on!
 79	0.80	6.40	100 left. Transport decelerating. Clear the enemies inside the fold area.
-79	6.50	7.64	Roger!
+79	6.50	7.64	No problem!
 80	0.70	3.48	Aircraft closing fast from twelve o'clock.
 80	4.30	6.44	They were waiting for us...
 81	0.00	1.80	So that's the boss...
@@ -1032,7 +1032,7 @@ clip	start	end	english
 245	11.60	13.50	Destroying the satellites comes first.
 245	14.30	15.60	If I get the chance.
 246	0.80	4.00	This is VF-X Taptim. Our thrusters are hit!
-246	4.00	6.60	We're surrounded by the enemy at point QE!
+246	4.00	6.60	We're surrounded by the enemy at the rescue point!
 246	7.00	8.70	Requesting assistance! Requesting assistance!
 246	9.40	13.00	That's a long way off. I don't want to leave them, but...
 246	13.20	16.40	No, you should go. I can handle this alone.
@@ -1112,7 +1112,7 @@ clip	start	end	english
 259	12.10	15.80	Tohma, the mission comes first. Take out the laser satellites first.
 259	16.40	18.20	Tell that to the enemy.
 260	0.80	4.00	This is VF-X Taptim. Our thrusters are hit!
-260	4.00	6.70	We're surrounded by the enemy at point QE!
+260	4.00	6.70	We're surrounded by the enemy at the rescue point!
 260	6.70	8.70	Requesting assistance! Requesting assistance!
 260	10.10	13.00	That's a long way off. Too bad for them.
 260	14.10	15.70	No, I can't abandon them.
@@ -1238,7 +1238,7 @@ clip	start	end	english
 285	7.30	8.70	Jane, roger.
 285	9.30	11.00	They're still using reaction warheads?
 285	11.50	14.50	Think about it later. Next target: E7.
-286	0.70	7.80	Cat Coe to Jane. High energy at F4L, likely a heavy weapon. Destroy it first.
+286	0.70	7.80	Cat Coe to Jane. High energy at FOL, likely a heavy weapon. Destroy it first.
 286	8.40	9.40	Jane, roger.
 287	0.90	3.40	Ngh! Massive energy interference!
 287	3.50	6.70	That's ship-killer firepower. One hit and we're finished!
@@ -1726,7 +1726,7 @@ clip	start	end	english
 390	7.40	9.86	Suits me. I can't hear the leader yelling.
 391	0.00	2.00	Gabby to Chip, check in!
 391	2.80	6.62	Chip here. Position D3, all clear.
-391	7.60	12.40	Leader... I mean, Captain, aren't you ever getting promoted?
+391	7.60	12.40	Leader... I mean, sir, aren't you ever getting promoted?
 391	13.00	15.88	Never had anyone under me good enough to take over.
 391	16.50	18.90	Then you can relax now.
 392	0.00	2.62	Gabby here. Looks like I've found the spot.

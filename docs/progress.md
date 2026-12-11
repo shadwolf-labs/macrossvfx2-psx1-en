@@ -78,3 +78,22 @@ For the user (decisions):
 4. Unsure lines: 70 voice lines + 3 movie lines marked yellow in script/VFX2_script.xlsx - need a listen.
 5. Personal Data 2049 line: loose reading (barely legible in the original).
 6. Trial-version NOTICE picture (never shown in the retail game) left in Japanese.
+
+## 2026-12-11 Unsure lines settled by 6 speech models; test_t13
+Finished: all 67 unsure lines (64 voice, 3 movie) re-heard by 6 models one at a time (faster-whisper large-v2,
+large-v3, large-v3-turbo, medium; anime-whisper; kotoba-whisper v2.0); table work/asr/rehear/all.tsv. Most confirmed
+what we had. Changed: clip 59 enemy name left out ("VSリー", no such mecha known), 79 "Roger!" -> "No problem!",
+246/260 "point QE" -> "the rescue point", 286 grid F4L -> FOL, 391 "Captain" -> "sir" (models split 隊員/大尉),
+Japanese 188/354 -> 大尉 (English names no rank). Opening movie "VF-X Ravens!" dropped: no model hears speech
+there. INTMISON 84.6 is the full "愛、覚えていますか". No yellow lines left in the sheet.
+New tools/build_all.py builds the whole test disc in one step (python -X utf8 tools/build_all.py t13).
+Checked: test_t13 in Redux (captures/t13op): boots, opening movie ends with no subtitle where "VF-X Ravens!" was,
+title + credit fine; SUBTITLE.BIN on the disc holds the new lines and its code equals t12's except the movie
+cue-list pointer (OP has one cue fewer). Not seen on screen: the changed mission lines themselves (data only, same
+code). test_t12 deleted (replaced).
+Decided (user): briefing subtitles stay at the bottom; opening narration stays subtitled; unsure lines settled by
+models, not by ear; one speech model at a time.
+Next: user review of test_t13, two scenes at a time (cutscenes first): story scene 1 + Personal Data, then the
+mission 1 briefing + fighter select.
+For the user: (5) Personal Data 2049 line is a loose reading; (6) trial NOTICE picture left in Japanese - both
+only need an OK.

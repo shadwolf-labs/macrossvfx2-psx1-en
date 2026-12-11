@@ -16,3 +16,6 @@
 | 2026-12-10 | Movie subtitles uploaded as 24-bit pixels into each frame (graphics chip cannot draw on 24-bit screens), black box | only way on 24-bit movies | tools/voicesubs.py MOVHOOK |
 | 2026-12-10 | Title credit drawn into the title background picture (bottom, under the menus); also shows on screens reusing it | no code needed | tools/titlepic.py |
 | 2026-12-10 | Trial "NOTICE!" picture (never shown) left in Japanese | not seen in the retail game | translate IMAGE000 block 5 |
+| 2026-12-11 | Unsure lines: majority of 6 speech models decides; where they split, English worded to fit both (e.g. "sir"); an unknown mecha name left out | user: settle by models | work/asr/rehear/all.tsv; edit script/en/voices.tsv |
+| 2026-12-11 | Opening movie "VF-X Ravens!" (133.8 s) dropped: no model hears speech (music) | rule: no lyrics/music | restore the row in script/en/movies.tsv |
+| 2026-12-11 | Clip 27 countdown ("seven, six...") under "Heh, I'm counting on you" not subtitled: spoken in English | readable by ear | add a cue in voices.tsv |
