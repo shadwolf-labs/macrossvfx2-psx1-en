@@ -47,10 +47,10 @@ HOOK_DRAW, DRAWOTAG = 0x8001A824, 0x80057984
 LOADIMAGE, STOREIMAGE = 0x8005763C, 0x8005769C
 DRAWENV = 0x8007A2FC          # libgpu's copy of the last PutDrawEnv: clip x, y, w, h, offset x, y (halfwords)
 NCLIP = 414
-TVX, TVY = 256, 488           # borrowed VRAM strip (below both 320x240 display buffers), 64 x 23 halfwords
-TW, TH = 256, 22
-SX, SY = 32, 200              # on screen (320x240, from the clip corner)
-WRAP = 246
+TVX, TVY = 320, 478           # borrowed VRAM strip (beside the 320x240 display buffers), 64 x 33 halfwords
+TW, TH = 256, 32              # picture: 3 lines of the small font with outline
+SX, SY = 32, 190              # on screen (320x240, from the clip corner): bottom line ends at line 222
+WRAP, WRAPN = 246, 160       # line width: 2D screens / 3D screens (flight: between the HUD columns x 80..240)
 HOLD = 45                     # sectors (0.3 s) a line stays after its end time, unless the next one starts
 EXE_BASE = 0x80010800         # file offset -> address
 
@@ -140,16 +140,32 @@ DR_NEXT:
     b DR_CUE
     addiu t5, t5, 8
 DR_HIT:
-    lw s0, 4(t5)            # text
-    lw t1, %lo(DRAWN)(s1)
+    lw s0, 4(t5)            # text (plain ASCII, 0-terminated)
+    lui t0, %hi(DRAWENV)
+    lh t1, %lo(DRAWENV)(t0)
+    lh t5, %lo(DRAWENV+8)(t0)
     nop
-    beq t1, s0, DR_HAVE
+    xor t2, t1, t5
+    sltu t2, zero, t2       # 1 = 3D screen (offset not at the clip corner: flight, fighter select): narrow lines
+    lw t3, %lo(DRAWN)(s1)
+    lw t4, %lo(DMODE)(s1)
     nop
+    bne t3, s0, DR_NEW
+    nop
+    beq t4, t2, DR_HAVE
+    nop
+DR_NEW:
+    sw zero, %lo(MDRAWN)(s1)    # (the movie picture is gone from TBUF)
     sw s0, %lo(DRAWN)(s1)
+    sw t2, %lo(DMODE)(s1)
+    addiu a1, zero, WRAPW
+    beq t2, zero, DR_R
+    nop
+    addiu a1, zero, WRAPN
+DR_R:
     bal RENDER
     move a0, s0
 DR_HAVE:                    # packet: area + offset as the current draw environment, texture page, box, sprite
-    move t9, s0             # text (its box {x, y, width / 2, height} in the 4 bytes before it)
     lui t0, %hi(DRAWENV)
     lh t1, %lo(DRAWENV)(t0)
     lh t2, %lo(DRAWENV+2)(t0)
@@ -187,30 +203,23 @@ DR_HAVE:                    # packet: area + offset as the current draw environm
     addiu t7, t7, SX        # picture x, y (relative to the drawing offset)
     subu t8, t2, t6
     addiu t8, t8, SY
-    beq zero, zero, BX_YES  # BOX3D: always a box (flight: the HUD text is under the lines); `bne t1, t5, BX_NO` = no box on 3D screens
+    lw a1, %lo(BOXX)(s1)    # black box behind the lines (the game's own text may be under them)
+    lw a2, %lo(BOXY)(s1)
     nop
-BX_YES:
-    lbu a1, -4(t9)          # black box behind the text (the game's own text may be under it)
-    lbu a2, -3(t9)
     addu a1, a1, t7
     addu a2, a2, t8
     andi a1, a1, 0xffff
     sll a2, a2, 16
     or a1, a1, a2
-    lbu a2, -2(t9)
-    lbu a3, -1(t9)
-    sll a2, a2, 1
+    lw a2, %lo(BOXW)(s1)
+    lw a3, %lo(BOXH)(s1)
+    nop
     sll a3, a3, 16
     or a2, a2, a3
     lui a3, 0x6000
     sw a3, 20(s0)
     sw a1, 24(s0)
-    b BX_DONE
     sw a2, 28(s0)
-BX_NO:
-    sw zero, 20(s0)         # (three GPU no-ops)
-    sw zero, 24(s0)
-    sw zero, 28(s0)
 BX_DONE:
     andi t7, t7, 0xffff
     sll t8, t8, 16
@@ -234,15 +243,144 @@ DR_END:
     jr ra
     addiu sp, sp, 40
 
-RENDER:                     # a0 = text {y, x, letters, [10, x, letters], 0} -> TBUF (1 black, 2 white); s1 = block
-    addiu sp, sp, -40
-    sw ra, 36(sp)
-    sw s2, 8(sp)
-    sw s3, 12(sp)
-    sw s4, 16(sp)
-    sw s5, 20(sp)
-    sw s6, 24(sp)
+MOVHOOK:                    # movie player, after a frame's picture strips are queued (replaces `lw v0, 8(s6)`):
+    addiu sp, sp, -40       # s6 = player struct (+0x1c last frame); returns v0 = 8(s6) as the replaced load
+    sw ra, 32(sp)
+    sw s0, 28(sp)
+    sw s1, 24(sp)
+    lui s1, BASEHI
+    addiu s1, s1, BASELO
+    lw t0, 0x1c(s6)         # which movie: by its last frame number
+    addiu t1, s1, %lo(MOVTAB)
+MV_TAB:
+    lw t2, 0(t1)
+    lw t5, 4(t1)
+    beq t2, zero, MV_END
+    nop
+    beq t2, t0, MV_LIST
+    nop
+    b MV_TAB
+    addiu t1, t1, 8
+MV_LIST:
+    beq t5, zero, MV_END
+    lui t1, 0x800c
+    lw t4, -0x6180(t1)      # frame number (from the frame's own sector header)
+    lhu t6, 0(t5)
+    addiu t5, t5, 4
+MV_CUE:
+    beq t6, zero, MV_END
+    nop
+    lhu t7, 0(t5)
+    lhu t8, 2(t5)
+    slt t9, t4, t7
+    bne t9, zero, MV_NEXT
+    slt t9, t4, t8
+    bne t9, zero, MV_HIT
+    nop
+MV_NEXT:
+    addiu t6, t6, -1
+    b MV_CUE
+    addiu t5, t5, 8
+MV_HIT:
+    lw s0, 4(t5)
+    lw t0, %lo(MDRAWN)(s1)
+    nop
+    beq t0, s0, MV_UP
+    nop
+    sw s0, %lo(MDRAWN)(s1)
+    sw zero, %lo(DRAWN)(s1)     # (the voice picture is gone from TBUF)
+    move a0, s0
+    bal RENDER
+    addiu a1, zero, WRAPW
+    bal CONV24
+    nop
+MV_UP:
+    lui t0, 0x800c
+    lhu t1, -0x6188(t0)     # this frame's place in video memory: x (halfwords), y
+    lhu t2, -0x6186(t0)
+    lw t3, %lo(MX)(s1)
+    lw t4, %lo(MY)(s1)
+    addu t1, t1, t3
+    addu t2, t2, t4
+    sh t1, %lo(MRECT)(s1)
+    sh t2, %lo(MRECT+2)(s1)
+    addiu a0, s1, %lo(MRECT)
+    jal LOADIMAGE           # queued after the picture strips: lands on top of this frame
+    addiu a1, s1, %lo(MBUF)
+MV_END:
+    lw v0, 8(s6)
+    lw ra, 32(sp)
+    lw s0, 28(sp)
+    lw s1, 24(sp)
+    jr ra
+    addiu sp, sp, 40
+
+CONV24:                     # box of TBUF (x from BOXX rounded down to even, rows BOXY..TH-1) -> MBUF 24-bit, MRECT size
+    lw t0, %lo(BOXX)(s1)
+    lw t1, %lo(BOXY)(s1)
+    addiu t9, zero, -2
+    and t0, t0, t9          # even x: whole 24-bit pixels in halfwords
+    addiu t2, zero, TW
+    sll t3, t0, 1
+    subu t2, t2, t3         # width (multiple of 4)
+    addiu t3, zero, TH
+    subu t3, t3, t1         # rows
+    addiu t4, t0, SX
+    srl t5, t4, 1
+    addu t4, t4, t5         # screen x * 3 / 2
+    sw t4, %lo(MX)(s1)
+    addiu t4, t1, SY
+    sw t4, %lo(MY)(s1)
+    srl t5, t2, 1
+    addu t5, t5, t2         # width * 3 / 2 halfwords
+    sh t5, %lo(MRECT+4)(s1)
+    sh t3, %lo(MRECT+6)(s1)
+    addiu t6, s1, %lo(MBUF)
+CV_ROW:
+    beq t3, zero, CV_R
+    sll t7, t1, 7           # TBUF row
+    addu t7, t7, s1
+    move t8, zero           # column
+CV_COL:
+    addu t9, t0, t8         # TBUF x
+    srl a0, t9, 1
+    addu a0, a0, t7
+    lbu a1, %lo(TBUF)(a0)
+    andi a2, t9, 1
+    sll a2, a2, 2
+    srlv a1, a1, a2
+    andi a1, a1, 15
+    addiu a2, zero, 2
+    bne a1, a2, CV_BL
+    move a3, zero
+    addiu a3, zero, 0xf0
+CV_BL:
+    sb a3, 0(t6)
+    sb a3, 1(t6)
+    sb a3, 2(t6)
+    addiu t6, t6, 3
+    addiu t8, t8, 1
+    bne t8, t2, CV_COL
+    nop
+    addiu t1, t1, 1
+    b CV_ROW
+    addiu t3, t3, -1
+CV_R:
+    jr ra
+    nop
+
+RENDER:                     # a0 = text, a1 = wrap width -> lines laid out (as smallfont.wrap), drawn centred at the
+    addiu sp, sp, -48       # bottom of TBUF (1 black outline, 2 white), box BOXX/Y/W/H around them; s1 = block
+    sw ra, 44(sp)
+    sw s0, 8(sp)
+    sw s2, 12(sp)
+    sw s3, 16(sp)
+    sw s4, 20(sp)
+    sw s5, 24(sp)
+    sw s6, 28(sp)
+    sw s7, 32(sp)
     move s2, a0
+    move s7, a1
     addiu t0, s1, %lo(TBUF)
     addiu t1, zero, TWORDS
 BR_CLR:
@@ -250,72 +388,189 @@ BR_CLR:
     addiu t1, t1, -1
     bne t1, zero, BR_CLR
     addiu t0, t0, 4
-    lbu s4, 0(s2)           # y of the first line
-    lbu s3, 1(s2)           # x
-    addiu s2, s2, 2
-BR_CH:
+    sw zero, %lo(NL)(s1)
+    move s3, s2             # line start
+    move s4, zero           # advances since the line start
+    move s5, zero           # last space (0 = none yet)
+    move s6, zero           # advances before it
+LY_CH:
+    lbu t0, 0(s2)
+    nop
+    beq t0, zero, LY_END
+    addiu t1, t0, -32
+    bne t1, zero, LY_NS
+    nop
+    move s5, s2
+    move s6, s4
+LY_NS:
+    sltiu t2, t1, 95
+    bne t2, zero, LY_G
+    nop
+    move t1, zero
+LY_G:
+    sll t2, t1, 3
+    sll t1, t1, 1
+    addu t1, t1, t2
+    addu t1, t1, s1
+    lbu t2, %lo(BFONT+9)(t1)
+    nop
+    addu s4, s4, t2
+    addiu t3, s4, -GAP
+    slt t3, s7, t3          # wider than the wrap width?
+    beq t3, zero, LY_NX
+    addiu t4, t0, -32
+    beq t4, zero, LY_NX     # (a space never breaks)
+    nop
+    beq s5, zero, LY_NX     # (no space yet)
+    nop
+    move a0, s3             # line = start .. last space
+    subu a1, s5, s3
+    bal EMIT
+    addiu a2, s6, -GAP
+    addiu s3, s5, 1
+    subu s4, s4, s6
+    lbu t2, %lo(BFONT+9)(s1)   # space advance
+    nop
+    subu s4, s4, t2
+    move s5, zero
+LY_NX:
+    b LY_CH
+    addiu s2, s2, 1
+LY_END:
+    move a0, s3
+    subu a1, s2, s3
+    bal EMIT
+    addiu a2, s4, -GAP
+    lw t0, %lo(NL)(s1)      # lines at the bottom: first line y = 1 + 10 * (3 - lines)
+    nop
+    addiu t1, zero, 3
+    subu t1, t1, t0
+    sll t2, t1, 3
+    sll t1, t1, 1
+    addu t1, t1, t2
+    addiu s4, t1, 1
+    addiu t2, s4, -1
+    sw t2, %lo(BOXY)(s1)
+    addiu t3, zero, TH
+    subu t3, t3, t2
+    sw t3, %lo(BOXH)(s1)
+    addiu t9, zero, TW
+    sw t9, %lo(BOXX)(s1)
+    move s7, zero           # line number
+DL_LINE:
+    lw t0, %lo(NL)(s1)
+    nop
+    slt t1, s7, t0
+    beq t1, zero, DL_DONE
+    sll t1, s7, 2
+    sll t2, s7, 3
+    addu t1, t1, t2
+    addu t1, t1, s1
+    lw s2, %lo(LN)(t1)
+    lw s0, %lo(LN+4)(t1)
+    lw t3, %lo(LN+8)(t1)
+    addiu t4, zero, TW
+    subu t4, t4, t3
+    sra s3, t4, 1           # x: centred
+    lw t5, %lo(BOXX)(s1)
+    nop
+    slt t6, s3, t5
+    beq t6, zero, DL_C
+    nop
+    sw s3, %lo(BOXX)(s1)
+DL_C:
+    beq s0, zero, DL_NEXT
+    nop
     lbu t0, 0(s2)
     addiu s2, s2, 1
-    beq t0, zero, BR_RET
-    addiu t1, t0, -10
-    bne t1, zero, BR_GL
-    nop
-    lbu s3, 0(s2)           # next line: its x
-    addiu s2, s2, 1
-    b BR_CH
-    addiu s4, s4, 10
-BR_GL:
+    addiu s0, s0, -1
     addiu t0, t0, -32
     sltiu t1, t0, 95
-    bne t1, zero, BR_G2
+    bne t1, zero, DG_2
     nop
     move t0, zero
-BR_G2:
+DG_2:
     sll t1, t0, 3
     sll t0, t0, 1
     addu t0, t0, t1         # * 10 bytes a glyph
     addiu t1, s1, %lo(BFONT)
     addu s5, t0, t1
     move s6, zero           # row
-BR_ROW:
+DG_ROW:
     addu t0, s5, s6
     lbu t7, 0(t0)
     move t8, zero           # column
-BR_COL:
-    beq t7, zero, BR_ROWN
+DG_COL:
+    beq t7, zero, DG_ROWN
     andi t0, t7, 0x80
-    beq t0, zero, BR_COLN
+    beq t0, zero, DG_COLN
     nop
     addu a1, s3, t8
-    sw t7, 28(sp)
-    sw t8, 32(sp)
+    sw t7, 36(sp)
+    sw t8, 40(sp)
     bal INK
     addu a2, s4, s6
-    lw t7, 28(sp)
-    lw t8, 32(sp)
-BR_COLN:
+    lw t7, 36(sp)
+    lw t8, 40(sp)
+DG_COLN:
     sll t7, t7, 1
     andi t7, t7, 0xff
-    b BR_COL
+    b DG_COL
     addiu t8, t8, 1
-BR_ROWN:
+DG_ROWN:
     addiu s6, s6, 1
     sltiu t0, s6, 9
-    bne t0, zero, BR_ROW
+    bne t0, zero, DG_ROW
     nop
     lbu t0, 9(s5)           # advance
     nop
-    b BR_CH
+    b DL_C
     addu s3, s3, t0
-BR_RET:
-    lw ra, 36(sp)
-    lw s2, 8(sp)
-    lw s3, 12(sp)
-    lw s4, 16(sp)
-    lw s5, 20(sp)
-    lw s6, 24(sp)
+DL_NEXT:
+    addiu s7, s7, 1
+    b DL_LINE
+    addiu s4, s4, 10
+DL_DONE:
+    lw t0, %lo(BOXX)(s1)    # box: 3 px left of the widest line, symmetric
+    nop
+    addiu t0, t0, -3
+    bgez t0, DB_1
+    nop
+    move t0, zero
+DB_1:
+    sw t0, %lo(BOXX)(s1)
+    addiu t1, zero, TW
+    sll t2, t0, 1
+    subu t1, t1, t2
+    sw t1, %lo(BOXW)(s1)
+    lw ra, 44(sp)
+    lw s0, 8(sp)
+    lw s2, 12(sp)
+    lw s3, 16(sp)
+    lw s4, 20(sp)
+    lw s5, 24(sp)
+    lw s6, 28(sp)
+    lw s7, 32(sp)
     jr ra
-    addiu sp, sp, 40
+    addiu sp, sp, 48
+
+EMIT:                       # line a0 = start, a1 = length, a2 = width -> LN[NL++] (at most 3)
+    lw t5, %lo(NL)(s1)
+    nop
+    sltiu t6, t5, 3
+    beq t6, zero, EM_R
+    sll t6, t5, 2
+    sll t7, t5, 3
+    addu t6, t6, t7
+    addu t6, t6, s1
+    sw a0, %lo(LN)(t6)
+    sw a1, %lo(LN+4)(t6)
+    sw a2, %lo(LN+8)(t6)
+    addiu t5, t5, 1
+    sw t5, %lo(NL)(s1)
+EM_R:
+    jr ra
+    nop
 
 INK:                        # a1 = x, a2 = y: white pixel, black outline around it
     addiu sp, sp, -24
@@ -377,13 +632,37 @@ PX_R:
     .align 2
 DRAWN:
     .word 0
+MDRAWN:
+    .word 0
+MX:
+    .word 0
+MY:
+    .word 0
+MRECT:
+    .half 0, 0, 0, 0
+MOVTAB:                     # {last frame of the movie, its cue list} (filled in by tools/voicesubs.py)
+    .word 0, 0, 0, 0, 0, 0
+DMODE:
+    .word 0
+NL:
+    .word 0
+LN:
+    .word 0, 0, 0, 0, 0, 0, 0, 0, 0
+BOXX:
+    .word 0
+BOXY:
+    .word 0
+BOXW:
+    .word 0
+BOXH:
+    .word 0
 RECT:
-    .half TVX, TVY, 64, 23
+    .half TVX, TVY, 64, TH1
 PKT:
     .word 0x0bffffff        # one packet, 11 words, end of list
     .word TPAGE             # E1 draw mode: texture page of the strip, 4-bit
     .word 0, 0, 0           # E3, E4, E5 (filled in)
-    .word 0, 0, 0           # black box (or no-ops; filled in)
+    .word 0x60000000, 0, 0  # black box (filled in)
     .word 0x65808080        # sprite, raw texture
     .word 0                 # x, y (filled in)
     .half TUV, TCLUT        # u = 0, v = strip row in its texture page; palette
@@ -394,7 +673,9 @@ PAL:
     .half 0, 0x8000, 0x7fff, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
     .space 96
 SAVE:
-    .space 2944
+    .space SAVEB
+MBUF:
+    .space MBYTES
 BFONT:
     .byte FONTBYTES
     .align 2
@@ -406,7 +687,7 @@ def consts():
     v0 = TVY - 256
     return dict(TVX=TVX, TVY=TVY, MAGHI=MAGIC >> 16, MAGLO=MAGIC & 0xFFFF, MAGIC=MAGIC, BASE=BASE, READFILE=READFILE,
                 DRAWOTAG=DRAWOTAG, LOADIMAGE=LOADIMAGE, STOREIMAGE=STOREIMAGE, DRAWENV=DRAWENV, NCLIP=NCLIP,
-                TW=TW, TH=TH, TWORDS=TW * TH // 8, TBYTES=TW * TH // 2, SX=SX, SY=SY,
+                TW=TW, TH=TH, TH1=TH + 1, BASEHI=(BASE + 0x8000) >> 16, BASELO=BASE & 0xFFFF, MBYTES=TW * 22 * 3, SAVEB=64 * (TH + 1) * 2, WRAPW=WRAP, WRAPN=WRAPN, GAP=smallfont.GAP, TWORDS=TW * TH // 8, TBYTES=TW * TH // 2, SX=SX, SY=SY,
                 TPAGE=0xE1000000 | (TVX // 64) | ((TVY // 256) << 4) | (1 << 10),
                 TCLUT=((TVY + TH) << 6) | (TVX >> 4), TUV=(TVY - 256) << 8)
 
@@ -431,25 +712,33 @@ def cues():
     return out
 
 
-def encode(text):
-    lines = smallfont.wrap(text, WRAP)
-    if len(lines) > 2:
-        raise ValueError("subtitle longer than 2 lines: %r" % text)
-    out = [1 if len(lines) == 2 else 11]
-    for i, ln in enumerate(lines):
-        if i:
-            out.append(10)
-        out.append(max(1, (TW - smallfont.width(ln)) // 2))
-        out += [ord(ch) for ch in ln]
-    return bytes(out + [0])
+MOVIES = {"OP": 0x858, "INTMISON": 0x53C}      # movie -> its last frame (the player's +0x1c, MODULE00 calls)
+MOV_FILE, MOV_HOOK, MOV_OLD = "/DATA00/MODULE00.BIN", 0x8009FCBC, 0x8EC20008   # lw v0,8(s6) after a frame's strips
+MOD_BASE = 0x80090158
+FPS = 15
 
 
-def boxed(text):
-    """{x, y, width / 2, height} of the black box behind the text (picture coordinates), then the text."""
-    lines = smallfont.wrap(text, WRAP)
-    x = max(0, min((TW - smallfont.width(ln)) // 2 for ln in lines) - 3)
-    y, h = (0, TH) if len(lines) == 2 else (TH - 12, 12)
-    return bytes([x, y, (TW - 2 * x) // 2, h]) + encode(text)
+def movie_cues():
+    """{movie: [(start s, end s, English)]} from script/en/movies.tsv (seconds from the movie's start)."""
+    out = {}
+    with open(os.path.join(paths.ROOT, "script", "en", "movies.tsv"), encoding="utf8") as f:
+        for r in csv.DictReader((l for l in f if not l.startswith("#")), delimiter="\t"):
+            t = r["english"].strip()
+            if t and t != "-":
+                out.setdefault(r["movie"], []).append((float(r["start"]), float(r["end"]), t))
+    for v in out.values():
+        v.sort()
+    return out
+
+
+def check(text):
+    """The game lays the lines out itself (RENDER, same rule as smallfont.wrap): at most 3 lines either way."""
+    if not text.isascii() or "\n" in text:
+        raise ValueError("subtitle text must be plain ASCII on one line: %r" % text)
+    for w in (WRAP, WRAPN):
+        if len(smallfont.wrap(text, w)) > 3:
+            raise ValueError("subtitle longer than 3 lines at width %d: %r" % (w, text))
+    return text.encode("ascii") + b"\0"
 
 
 def block():
@@ -477,12 +766,27 @@ def block():
                 e0 = min(e0, max(round(cs[k + 1][0] * 150), round(b * 150)))
             pending.append((len(lists) + 4, t))
             lists += struct.pack("<HHI", s0, e0, 0)
+    mtab = []
+    for m, last in MOVIES.items():
+        cs = movie_cues().get(m, [])
+        mtab.append((last, BASE + pos_lists + len(lists) if cs else 0))
+        if cs:
+            lists += struct.pack("<HH", len(cs), 0)
+            for a, b, t in cs:
+                if len(smallfont.wrap(t, WRAP)) > 2:
+                    raise ValueError("movie subtitle longer than 2 lines: %r" % t)
+                pending.append((len(lists) + 4, t))
+                lists += struct.pack("<HHI", round(a * FPS), round(b * FPS), 0)
+    code = bytearray(code)
+    for k, (last, at) in enumerate(mtab):
+        struct.pack_into("<II", code, sym["MOVTAB"] - 0x80000000 + 8 * k, last, at)
+    code = bytes(code)
     pos_texts = pos_lists + len(lists)
     seen = {}
     for at, t in pending:
         if t not in seen:
-            seen[t] = BASE + pos_texts + len(texts) + 4
-            texts += boxed(t)
+            seen[t] = BASE + pos_texts + len(texts)
+            texts += check(t)
         struct.pack_into("<I", lists, at, seen[t])
     out = code + bytes(tab) + bytes(lists) + bytes(texts)
     out += bytes((-len(out)) % 2048)
@@ -506,11 +810,25 @@ def patch_exe(exe):
     return bytes(exe)
 
 
+def patch_module(mod):
+    """MODULE00: the movie player's per-frame load -> jal MOVHOOK (in SUBTITLE.BIN, loaded before any module)."""
+    c = consts()
+    c["FONTBYTES"] = "0"
+    _, sym = assemble(subst(BLOCK, c), 0x80000000, extern={"DRAWOTAG": DRAWOTAG, "LOADIMAGE": LOADIMAGE,
+                                                             "STOREIMAGE": STOREIMAGE})
+    mod = bytearray(mod)
+    at = MOV_HOOK - MOD_BASE
+    assert struct.unpack_from("<I", mod, at)[0] == MOV_OLD
+    struct.pack_into("<I", mod, at, 0x0C000000 | ((BASE + sym["MOVHOOK"] - 0x80000000) >> 2) & 0x3FFFFFF)
+    return bytes(mod)
+
+
 def files(exe=None, log=print):
     exe = exe or open(os.path.join(paths.DISCDIR, "SLPS_022.37"), "rb").read()
+    mod = open(os.path.join(paths.DISCDIR, "DATA00", "MODULE00.BIN"), "rb").read()
     blk = block()
     log(f"voice subtitles: SUBTITLE.BIN {len(blk)} bytes, ${BASE:08X}-${BASE + len(blk):08X}")
-    return {"/SYSTEM/SUBTITLE.BIN": blk, "/SLPS_022.37": patch_exe(exe)}
+    return {"/SYSTEM/SUBTITLE.BIN": blk, "/SLPS_022.37": patch_exe(exe), MOV_FILE: patch_module(mod)}
 
 
 if __name__ == "__main__":

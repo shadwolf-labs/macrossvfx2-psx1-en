@@ -1,0 +1,24 @@
+# Movie subtitles: movie (OP / INTMISON), start and end in seconds from the movie start (15 frames a second), English.
+# Japanese (Whisper, corrected) in work/movies_ja.tsv (not in git); uncertain lines listed in docs/uncertain_lines.md.
+movie	start	end	english
+OP	2.6	10.9	AD 2050. Humanity had spread far across the galaxy and was entering an age of stability.
+OP	12.4	19.0	But in the shadow of that peace and prosperity, riots, rebellions, syndicates and crime ran rampant.
+OP	20.9	27.0	Faced with this new crisis, the Macross government gathered elite pilots into a special unit.
+OP	28.0	32.4	Its name: the VF-X Ravens.
+OP	133.8	138.0	VF-X Ravens!
+INTMISON	9.8	14.5	Data match: the large enemy battleship is confirmed as Macross 13.
+INTMISON	14.8	16.0	Macross 13?
+INTMISON	16.7	20.2	The Vindilance fleet is taking up an emergency intercept formation.
+INTMISON	39.3	40.8	A large-scale jamming system?
+INTMISON	41.2	44.2	They used the Macross at Earth as a decoy...
+INTMISON	44.2	46.2	So this was their real target!
+INTMISON	60.9	64.8	No way! Firing the Macross Cannon again this fast?!
+INTMISON	65.3	68.5	The enemy is... Macross 13...
+INTMISON	68.5	71.0	Attention, VF-X Ravens.
+INTMISON	72.1	74.6	All right, I need you to work a little longer.
+INTMISON	75.1	77.1	Okay. The mission code?
+INTMISON	77.5	79.5	Let's use a movie Gilliam loved.
+INTMISON	80.2	81.3	"Remember Love."
+INTMISON	81.3	84.6	VF-X Ravens...
+INTMISON	84.6	88.3	Love...
+INTMISON	88.3	89.6	Roger!
