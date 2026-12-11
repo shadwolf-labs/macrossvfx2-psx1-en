@@ -133,8 +133,24 @@ developer UNiT (logos in DATA00/IMAGE000.TIX).
   $8001AA40(1) waits for the voice to stop. Module loader calls the reader at $80019424 (boot + every stage).
 - libgpu: DrawOTag $80057984, LoadImage $8005763C, StoreImage $8005769C (all queued), current DRAWENV copy $8007A2FC
   (clip x,y,w,h, offset x,y): story (0,0), briefing (0,240)/(0,0), flight (160,120)/(160,360). All screens 320x240.
-- New file SYSTEM/SUBTITLE.BIN at $801E1000 (~104 KB, ends $801FA800; stack low point seen $801FE600).
+- New file SYSTEM/SUBTITLE.BIN at $801E1000 (112 KB with movie lines and a 24-bit buffer, ends at the limit
+  $801FD000; stack low point seen $801FE600). tools/memcheck.py checks RAM dumps: block unchanged, stack depth.
+- Layout at run time (RENDER, same rule as smallfont.wrap): 3-line picture 256x32 at VRAM (320,478) (palette row
+  510); screens whose DRAWENV offset is not at the clip corner (flight, fighter select) wrap at 160 px = between
+  the HUD columns (THRUST ends x ~77, weapon list starts x ~246), others at 246 px. Box around the lines only.
   tools/build_disc.py now adds new files (directory record + data at the end of the data track).
+- Movies (MODULE00): player $8009F84C(path, buffer *$80084288, 24-bit=1, x, y, last frame); OP.STR last frame
+  0x858, INTMISON 0x53C (15 fps, 24-bit 320x240 full screen). Struct $800A86FC (+8 per-frame callback = skip
+  check $8009F938, +0x1c last frame); frame number $800B9E80 (from the frame's sector header); frame place x,y
+  $800B9E78. Strips are LoadImage'd, then at $8009FCBC `lw v0,8(s6)` -> our MOVHOOK: uploads the subtitle box as
+  24-bit pixels into the same frame (after its strips in the queue). The block survives movies (checked).
+  INTMISON = story switch case 12 ($800844DC, $80090A1C). Test-only: OP slot plays INTMISON (t11m disc).
+- Title screen: 640x240 16-bit; background DATA00/IMAGE011.TIX (16-bit TIM 320x240 at 640,256) drawn stretched 2x
+  wide at half brightness -> credit drawn into it squeezed (tools/titlepic.py).
+- Staff roll: MODULE13/15 hold it as romanized ASCII already (STAFF, DIRECTOR ...): nothing to translate.
+- IMAGE000 block 5 "NOTICE!" = trial-version warning, never shown by the retail boot: left in Japanese.
+- Mission jumps (test only): tools/redux/plans/jump.lua keeps the progress byte $80085908 = mission-1 while the
+  walk1 presses run (MODULE00 picks module = byte+1, 6 -> 7, 11 -> 14 by a flag).
 - Pad: buffer $800842C0 {status, type, 2 button bytes}; read every frame at $8001894C (both ports). DuckStation
   driver tools/ds_gdb.py (from Cosmowarrior Zero) writes buttons there; tools/ds_check.py = walk1 in DuckStation.
 - Checked in Redux (test_t08_subs, captures/t08): story 1, Personal Data, briefing, mission intro and flight lines

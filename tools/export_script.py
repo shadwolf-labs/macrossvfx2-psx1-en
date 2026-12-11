@@ -73,6 +73,14 @@ def main():
         if j["note"].startswith("?"):
             for c in ws[ws.max_row]:
                 c.fill = flag
+    mv = sheet(wb, "Movies", ["Movie", "Start", "End", "Japanese", "English"], [10, 7, 7, 60, 60])
+    for r in csv.DictReader((l for l in open(os.path.join(paths.ROOT, "work", "movies_ja.tsv"), encoding="utf8")
+                             if not l.startswith("#")), delimiter="\t"):
+        mv.append([r["movie"], float(r["start"]), float(r["end"]), r["japanese"], r["english"]])
+        for c in mv[mv.max_row]:
+            c.alignment = wrap
+            if "(?)" in r["japanese"]:
+                c.fill = flag
     pics = sheet(wb, "Pictures", ["Screen", "File", "Picture", "English"], [22, 26, 12, 100])
     import brfpics, linepics, personalpic, planepics
     for pg in brfpics.pages():
@@ -95,6 +103,8 @@ def main():
               "Japanese = speech recognition (3 Whisper models) corrected by reading; not yet checked by ear.",
               "Yellow rows (Note starting with ?) = unsure what is said: please listen to work/audio/clips/vNNN_cCC.wav.",
               "English = the text that will appear in the game (script/en/voices.tsv). Names: docs/glossary.md.",
+              "Movies: OP.STR (opening) and INTMISON.STR; times are seconds from the movie start (script/en/movies.tsv).",
+              "Title screen: 'Translation by shadwolf-labs' drawn into the title background (tools/titlepic.py).",
               "Pictures: English drawn into pictures; edit script/en/briefings.txt, planes.tsv, lines.tsv, personal.txt."]:
         notes.append([t])
     os.makedirs(os.path.dirname(OUT), exist_ok=True)

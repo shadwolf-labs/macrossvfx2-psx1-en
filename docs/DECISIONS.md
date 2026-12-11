@@ -11,3 +11,8 @@
 | 2026-12-10 | Subtitle timing from the player's own "sectors read since clip start" counter, not a frame timer | follows the audio at any seek time / drive speed | - |
 | 2026-12-10 | Subtitle picture drawn through a borrowed VRAM strip (256,488 64x23): saved, used, restored in the GPU queue each frame | no VRAM area is free on every screen | TVX/TVY in tools/voicesubs.py |
 | 2026-12-10 | Subtitles at screen lines 200-222 (bottom), small font with outline, black box behind on every screen (also flight: the HUD's THRUST/weapon text is under the lines) | rule: box rather than moving when over the game's text | voicesubs.py: `bne t1, t5, BX_NO` line = no box in flight; or move SY for flight |
+| 2026-12-10 | Flight/3D-screen subtitles: up to 3 lines, 160 px wide, centred between the HUD columns, box kept (user: don't cover the HUD, taller is fine) | user's request | WRAPN in tools/voicesubs.py |
+| 2026-12-10 | Opening movie narration subtitled although the game's own English crawl is on screen (crawl is tiny/dim; rule: subtitle all speech); box at the bottom, crawl untouched | rule | drop the OP rows in script/en/movies.tsv |
+| 2026-12-10 | Movie subtitles uploaded as 24-bit pixels into each frame (graphics chip cannot draw on 24-bit screens), black box | only way on 24-bit movies | tools/voicesubs.py MOVHOOK |
+| 2026-12-10 | Title credit drawn into the title background picture (bottom, under the menus); also shows on screens reusing it | no code needed | tools/titlepic.py |
+| 2026-12-10 | Trial "NOTICE!" picture (never shown) left in Japanese | not seen in the retail game | translate IMAGE000 block 5 |

@@ -1,5 +1,5 @@
 # Movie subtitles: movie (OP / INTMISON), start and end in seconds from the movie start (15 frames a second), English.
-# Japanese (Whisper, corrected) in work/movies_ja.tsv (not in git); uncertain lines listed in docs/uncertain_lines.md.
+# Japanese (Whisper, corrected) in work/movies_ja.tsv (not in git); uncertain lines = yellow rows of the Movies sheet in script/VFX2_script.xlsx.
 movie	start	end	english
 OP	2.6	10.9	AD 2050. Humanity had spread far across the galaxy and was entering an age of stability.
 OP	12.4	19.0	But in the shadow of that peace and prosperity, riots, rebellions, syndicates and crime ran rampant.
