@@ -56,6 +56,44 @@ everywhere if a better source turns up.
 | フォールド(アウト) | fold (fold-out) |
 | ラクテンス, ハイドシティ, ベネブ, タプティム, セフィーラ, エンバテイリオン, トンヒューズ, ハーナ | Lactence, Hyde City, Veneb, Taptim, Sefira, Embateilion, Tonhughes, Hana (all ours, check in context) |
 
+## Added from the voice translation (part 0)
+| Japanese | English |
+|---|---|
+| 隊長 (ギリアム) | Major (Major Gilliam) |
+| エンジェルエース / エンジェルウィングス | Angel Ace (Aegis's nickname) / Angel Wings (his old squadron) |
+| オールキル・ウィザード / 皆殺しの魔法使い | All-Kill Wizard (Timoshie) |
+| ツァウバーフレーテ (魔笛) | Zauberflote (jamming transmitter; check by ear; no umlaut in the font) |
+| 727部隊 | the 727th |
+| ララミス星系 | Laramis system |
+| レイクパワーポイント | Lake Power Point (check by ear) |
+| ナイトメア | Nightmare |
+| 卵野郎 | egg (running joke) |
+
+## Added from the voice translation (parts 1-3)
+| Japanese | English |
+|---|---|
+| エイミ・クロックス | Eimi Clocks (operator; spelling from web search) |
+| クララ・キャレット | Clara Calette (operator; Macross wiki) |
+| 隊長 meaning Aegis (once he leads) | Leader / boss / Captain (by speaker) - 大尉 = Captain |
+| じゃじゃ馬 (ニュートレット) | "Bronco" (Suzie's nickname) |
+| トンマ君 | Tohma-dummy (pun) |
+| 鬼教官 | slave driver |
+| 反応弾 (ビッグアップル) | reaction warhead (Big Apple) |
+| オネスト・ジョン (OJ) | Honest John, HJ-1/HJ-2 |
+| トム / ジェリー (call signs) | Tom / Jerry (Cat Tom, Mouse Jerry) |
+| ジョニー, チップ, オージー, ヒギンズ | Johnny, Chip, Ozzie, Higgins |
+| ミンメイ (squad) | Minmay 1/2 |
+| マザーレイブン | Mother Raven |
+| パイレーツ / フック | Pirates / Hook |
+| マジックミラー | Magic Mirror (relay base) |
+| エンデバルド, ボルカン, エデン3, シャーマ星系, ネバー, ビッグベン, セレスベース | Endevald, Volcan, Eden III, Sharma system, Never, Big Ben, Ceres Base |
+| プレジャーアイランド | Pleasure Island |
+| 鯨座タウ星系 | Tau Ceti system |
+| ボドルザー / プロトデビルン | Boddole Zer / Protodeviln |
+| ケーニッヒモンスター | Koenig Monster |
+| 統合政府 | U.N. Government |
+| ロード (after a mission code) | "Load." - unclear, check by ear |
+
 ## Words
 | Japanese | English |
 |---|---|
