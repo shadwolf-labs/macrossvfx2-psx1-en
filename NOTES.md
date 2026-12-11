@@ -100,3 +100,9 @@ developer UNiT (logos in DATA00/IMAGE000.TIX).
   strings seen so far) before translating them.
 - No Japanese: story stills (DEMO, EYECATCH: name cards, news screen, files are English), gallery (SPECIAL*),
   debriefing (DEBRF: English mission names), stage files (textures, English HUD font), MOD/TMD textures.
+
+## Free memory (first look, 2026-12-10; mission 1 only)
+- RAM zero in all 7 snapshots (story 1, briefing, panel, fighter select, mission intro, flying x2; captures/mem1):
+  $801E0A30-$801FE600 (122 KB, just below the stack area), plus small pieces ($80078670 3.4 KB, $80086C50 4.4 KB,
+  $801BF000 4 KB) and kernel-area gaps $800075E0-$8000FFFF (not to be trusted). Must be re-checked in every stage
+  (bigger levels may use it) before the subtitle code/text goes there. States: mem1/select01, intro01, fly01.
