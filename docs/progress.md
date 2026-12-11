@@ -97,3 +97,12 @@ Next: user review of test_t13, two scenes at a time (cutscenes first): story sce
 mission 1 briefing + fighter select.
 For the user: (5) Personal Data 2049 line is a loose reading; (6) trial NOTICE picture left in Japanese - both
 only need an OK.
+
+## 2026-12-11 (later) Personal Data 2049 line; untranslated-content audit; test_t14
+Finished: 2049 line re-read from a zoomed picture: "Veneb base ni ite seiseki yuushuu no tame tenzoku ni shigan
+kana..." -> "Was at Veneb Base. Top of the class, / so I was thinking about a transfer." (old text wrongly said
+"Venus Base"). Audit of every disc file type for anything untranslated (NOTES.md "Untranslated-content audit"):
+nothing left except two trial-version pictures the retail game never shows (NOTICE, SOON - user: ignore).
+Checked: test_t14 in Redux from story01.sstate (captures/t14pd): Personal Data screen shows the new 2049 line.
+test_t13 deleted (replaced).
+Next: user review of test_t14 (story scene 1 + Personal Data first).

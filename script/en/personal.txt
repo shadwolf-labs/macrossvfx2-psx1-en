@@ -1,7 +1,7 @@
 # "Personal Data" screen joke (DATA00/DEMO/DEMO00_2.TIX picture 0): romanized Japanese, translated (user, 2026-12-10).
-# One entry per line: year<TAB>first line[<TAB>second line]. 2049 is a loose reading (the original is barely legible).
+# One entry per line: year<TAB>first line[<TAB>second line]. 2049 read from a zoomed picture (2026-12-11): only "shigan" (apply) is a guess.
 2043	No idea what I was doing around this time.
 2044	What on earth was I doing back then...
 2047	I'd better write something soon.	Actually, I have no time at all!
-2049	Was at Venus Base, thinking I might	put in for a transfer or something.
+2049	Was at Veneb Base. Top of the class,	so I was thinking about a transfer.
 2050	And that's how I ended up here. But if	you can read this text, we're in trouble!

@@ -155,3 +155,15 @@ developer UNiT (logos in DATA00/IMAGE000.TIX).
   driver tools/ds_gdb.py (from Cosmowarrior Zero) writes buttons there; tools/ds_check.py = walk1 in DuckStation.
 - Checked in Redux (test_t08_subs, captures/t08): story 1, Personal Data, briefing, mission intro and flight lines
   appear in time with the voices.
+
+## Untranslated-content audit (2026-12-11)
+- Every disc file type: TIX (121 files, 1,421 pictures, all looked at 2026-12-10), TIM (3: DATA99 planet/cloud
+  pictures), MOD (plane/enemy models: tools/timscan.py finds 46 embedded TIM textures, no text; the undrawn ones are
+  2x1 / 8x32 colour strips), TMD (models), TOX (= Sony TOD animation: 'P' file id, motion for in-engine scenes),
+  BGD/CEL/POS (BG tile maps pointing at TIX textures), PAC (sound: VAB banks + SEQ), BIN (code), XA, STR, CNF.
+- Movies at 1 frame/s: only English text on screen (OP roster screen ~34 s, INTMISON monitor ~12 s, the crawl).
+- Sound banks: 437 samples (239 >= 0.4 s) through Whisper large-v3: no speech (stock hallucinations, sound words;
+  a few "hai"-like hits only in music banks = instruments). CD tracks 2, 3: instrumental (no words heard).
+- SYSTEM/SOON.TIX ("Coming Soon", Japanese): no program file names it -> never shown. IMAGE000 NOTICE: never shown.
+- Only Shift-JIS text: the save title ＭＡＣＲＯＳＳＶＦ－Ｘ２ (full-width Latin, already readable).
+- VRAM dumps (missions 1, 2, 5, 10, 15): only English text textures.
