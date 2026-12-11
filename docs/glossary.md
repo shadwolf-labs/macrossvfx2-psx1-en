@@ -9,8 +9,8 @@ everywhere if a better source turns up.
 |---|---|---|
 | エイジス・フォッカー | Aegis Focker | game (Personal Data screen) - player, Ravens |
 | ギリアム・アングレート | Gilliam Angreat | game (gravestone still) - Major, Ravens |
-| スージー・ニュートレット | Suzie Newtlet | game (name card) - 2nd Lt. |
-| トーマ・シュン | Syun Tohma | game (name card) - Warrant Officer |
+| スージー・ニュートレット | Suzie Newtlet | game (name card) - Captain (大尉, briefing page) |
+| トーマ・シュン | Syun Tohma | game (name card) - 2nd Lt. (少尉, briefing page) |
 | マンフレート・ブランド | Manfred Brando | game (file still) |
 | ウィルバー(・ガーランド) | Wilbur Garland | Compendium |
 | (マリアフォキナ・)バーンローズ | Maria-Fokina Barnrose | Compendium |
@@ -54,7 +54,7 @@ everywhere if a better source turns up.
 | フェイオス・ヴァルキリー | Pheyos Valkyrie (ours) |
 | バルキリー / ヴァルキリー | Valkyrie |
 | フォールド(アウト) | fold (fold-out) |
-| ラクテンス, ハイドシティ, ベネブ, タプティム, セフィーラ, エンバテイリオン, トンヒューズ, ハーナ | Lactence, Hyde City, Veneb, Taptim, Sefira, Embateilion, Tonhughes, Hana (all ours, check in context) |
+| ラクテンス, ハイドシティ, ベネブ, タプティム, セフィーラ, エンバテイリオン, トンヒューズ, ハーナ | Lactence, Hyde City, Veneb, Taptim, Sefira, Embateilion, Don Hughes, Hana (all ours, check in context) |
 
 ## Added from the voice translation (part 0)
 | Japanese | English |

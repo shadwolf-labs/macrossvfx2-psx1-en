@@ -1,0 +1,251 @@
+# Mission briefing text pages (DATA00/BRF/IMGMSNnn.TIX, 176x194 4-bit pictures). Drawn by tools/brfpics.py.
+# "== FILE BLOCK MODE": MODE code = keep the original top down to the MISSION CODE line (y 0-31),
+#                       MODE name = keep it down to the English mission codename (y 0-44). Footer (y >= 167) kept.
+# Lines: "# x" title, "~ x" small line, empty line = small gap, "keep X0 Y0 X1 Y1" = keep original pixels there,
+# "at Y" = continue at row Y; other lines = text, wrapped at x 14..162 ("2047: ..." / "Rank: ..." hang-indent).
+# Placeholder pages ("mission text" + hand-drawn numbers: MSN01 b15/b17, MSN06 b09/b11) are not shown and stay.
+
+== IMGMSN01 9 code
+# Surprise Attack on an Enemy Capital
+A surprise attack on an enemy capital using VFs (Variable Fighters, transformable combat craft).
+After fold-out at orbital point 207, descend through the atmosphere in small units, enter the airspace over the target planet's capital, and seize air superiority before enemy defenses are ready.
+
+== IMGMSN01 11 code
+at 45
+The enemy is assumed to be the unmanned unit stationed at Macross City.
+This doubles as a strategy test for that unmanned defense unit.
+It is also an aptitude test for the pilot candidates assigned to the VF-X unit.
+
+== IMGMSN01 13 name
+# Objective
+Surprise-attack training against an enemy capital.
+
+Destroy the city's defense systems and take air superiority.
+As this also tests the unmanned defense system, Macross City plays the enemy capital.
+
+== IMGMSN02 9 code
+# Black Rainbow
+Leader:
+  Timoshie Daldanton
+Area of activity:
+  Outer galaxy, longitude 180 +/- 40
+
+A terrorist group designated by the U.N. Forces. Most of its members, Timoshie included, are Zentradi.
+
+== IMGMSN02 11 code
+~ Laramis system, 5th planet
+# Sefira
+
+AD2033
+Terraformed by the 4th Macross colony fleet.
+Population at first: approx. 1 million
+Population in AD2050: approx. 6 million
+Capital: Hyde City
+
+== IMGMSN02 13 code
+~ AD2050/09/07 00:00 Situation report
+# Hyde City siege force
+  VC808 Laramis System Air Unit
+~     Damage: light
+  FG861 Mobile Fleet
+~     Damage: light
+  WE-9 Ground Unit
+~     Damage: light
+
+Intercepted radio traffic shows enemy reinforcements approaching. They are believed to be BR-407.
+
+== IMGMSN02 15 name
+# Objective
+Destroy the enemy reinforcements.
+
+Each unit's call sign comes from the operation name: Dorothy / Scarecrow / Tin Man / Lion.
+Dorothy unit's task: destroy the reinforcements led by Timoshie and cut the enemy's supply lines.
+
+== IMGMSN02 17 code
+# Timoshie Daldanton
+2010: Joins U.N. Spacy
+2013: Unit leader, Eden colony fleet
+2030: 2nd Macross City defense battle; shoots down over 50 enemies
+2034: Leads "Black Ray", New Macross Fleet 3 escort unit
+2040: New Macross Fleet 3 settles
+2042: Retires; whereabouts unknown
+~ CODENAME:
+  All-Kill Wizard
+
+== IMGMSN03 5 code
+# Hyperspace Resonance Crystal
+A crystal discovered in AD2043.
+Vibrating it at a specific wavelength causes a spatial resonance effect.
+It is said to make next-generation communication and hyperspace travel possible.
+
+== IMGMSN03 7 code
+# Die Zauberflote
+The newest transmitter, said to use the "hyperspace resonance crystal" to reach over ten times the capacity of fold communication.
+The U.N. Forces' OT division is rushing it toward practical use.
+
+== IMGMSN03 9 name
+# Objective
+Remove the threat to the transport unit.
+
+Escort the transport ship Embateilion and keep its cargo safe.
+Identify the unknown unit massing on the Embateilion's route, and find out its purpose.
+
+== IMGMSN04 9 code
+~ Communications relay base
+# Magic Mirror
+
+A communications relay base on planet Endevald.
+Besides relaying communications, it also monitors shipping in the surrounding space.
+
+== IMGMSN04 11 code
+# Vindilance
+Leader:
+  Unknown
+Strength / area of activity:
+  Unknown
+A terrorist group opposed to the U.N. Forces. Its well-chosen targets suggest a huge intelligence source behind it.
+
+== IMGMSN04 13 name
+# Objective
+Retake the "Magic Mirror" relay base.
+
+To evade the radar network, fly low through the canyon leading to the base, then join and support the 409th Ground Unit.
+During the operation, the VF-X unit's call sign is "Sleepy".
+
+== IMGMSN05 9 code
+# Syun Tohma
+Rank: 2nd Lieutenant
+Age: 15 (2035/7/23)
+Sex: Male
+
+# Career
+2047: Enters U.N. Forces pilot school
+2049: Graduates and enlists
+2050: Transferred to the 727th VF-X unit
+
+== IMGMSN05 11 code
+# Suzie Newtlet
+Rank: Captain
+Age: 24 (2026/4/29)
+Sex: Female
+
+# Career
+2046: Graduates from space officer academy
+2047: Rose Galaxy recon unit
+2048: Freed Star aerospace base
+2049: Lagrange 4 fleet
+2050: Transferred to the 727th VF-X unit
+
+== IMGMSN05 13 name
+# Objective
+Surprise attack on the Vindilance transport fleet.
+
+Of the Vindilance fleet now assembling, strike and destroy the transport unit passing point G614.
+The VF-X unit splits in two, called "Tom" and "Jerry".
+
+== IMGMSN07 9 code
+# Black Rainbow
+Leader:
+  Timoshie Daldanton
+Area of activity:
+  Outer galaxy, longitude 180 +/- 40
+
+A terrorist group designated by the U.N. Forces. Most of its members, Timoshie included, are Zentradi.
+
+== IMGMSN07 11 code
+# VB-6 Konig Monster
+A variable bomber developed by Northrom.
+Built on the old Destroid Monster, it makes a large machine transformable - long held impossible because of its weight - and makes it reliable in ground combat after landing.
+
+== IMGMSN07 13 name
+# Objective
+Liberate Hyde City.
+
+The VF-X unit drops into the south of the city and clears the enemy from the streets as each pilot sees fit.
+Then strike through Hyde City and retake the airport in the north.
+During the operation, the VF-X unit is called "Cosmo".
+
+== IMGMSN08 7 code
+~ Planet code
+keep 42 38 55 43
+# Planet Eden III
+2042: Surveyed as a habitable planet
+2045: Terraforming begins
+2050: Mostly fit for settlement
+
+A beautiful planet, 90% of its surface covered by freshwater seas.
+Its environment is fairly Earth-like, and settlement has begun on some islands.
+
+== IMGMSN08 9 name
+# Objective
+Destroy the Critical Path factory.
+
+Approach the island holding the target facility by an underwater route.
+Each unit's call sign comes from the operation name: "Honest John" and "Gideon".
+
+== IMGMSN09 7 code
+~ Planet code
+keep 42 38 55 43
+~ Sharma system, 3rd planet
+# Volcan
+2030: Terraforming complete
+2031: Settlement begins
+2040: Self-government founded
+
+A planet with an Earth-like atmosphere. Much of its land is flat and its soil rich. Settlers spread early and soon founded their own government.
+
+== IMGMSN09 9 name
+# Objective
+Destroy the laser satellite.
+
+In case enemy defense units appear, the force splits in two, and one group guards the ship.
+The groups are called "King" and "Anna".
+
+== IMGMSN10 7 name
+# Objective
+Fleet battle: support and interception.
+
+Support and interception in the fleet battle against Vindilance.
+Reaction warheads are expected early in the operation. Take care.
+
+== IMGMSN11 7 code
+# Ceres Base
+A base believed to be under construction in the Mars-Jupiter asteroid belt.
+Its wide-area jamming splits up the forces of the Earth sphere, making it a forward base against them.
+
+== IMGMSN11 9 name
+# Objective
+Infiltrate and destroy Ceres Base.
+
+Destroy the generator inside Ceres Base to shut it down.
+As this is a small-team infiltration, aircraft codes are used for identification: "Hana", "Don Hughes", "Nadi" and "Johnny".
+
+== IMGMSN12 9 code
+# The Sharon Apple Incident
+In AD2040, the runaway virtual idol "Sharon Apple" briefly shut down the whole Macross City area.
+The details are a military secret.
+
+== IMGMSN12 11 name
+# Objective
+Destroy the wide-area jamming system.
+
+Destroy the defense satellite, drop to Earth hidden among its debris, and destroy the jamming system in the head of the Macross.
+The VF-X unit is called "Gideon".
+
+== IMGMSN14 7 code
+~ Planet code
+keep 42 38 55 43
+~ York system, 2nd planet
+# Endevald
+AD2040: Survey begins
+AD2043: Survey complete
+AD2045: Placed under U.N. Forces control
+
+With little flat land, it lacks usable surface area and was judged unfit for settlement. It is now run by the U.N. Forces.
+
+== IMGMSN14 9 name
+# Objective
+Destroy Vindilance Base.
+
+Destroy the generator inside Vindilance Base to shut it down.
+As this is a small-team infiltration, aircraft codes are used instead of unit codes: "Gabby", "Ivy", "Chip" and "Ozzie".

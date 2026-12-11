@@ -416,9 +416,9 @@ clip	start	end	english
 112	0.00	4.35	To Aegis, Gilliam's MIA status just didn't sit right.
 112	5.30	10.00	He felt as if he could still hear that man's bellowing.
 112	11.10	17.85	Some days later, two pilots joined the VF-X Ravens to fill the gap Gilliam left.
-113	0.00	5.10	Syun Tohma, Warrant Officer. Joined the U.N. Forces dreaming of becoming a pilot.
+113	0.00	5.10	Syun Tohma, 2nd Lt. Joined the U.N. Forces dreaming of becoming a pilot.
 113	5.80	9.90	A genius pilot with ace-level skills at just 15.
-114	0.00	6.75	Suzie Newtlet, 2nd Lt. A fearless pilot always butting heads with her superiors.
+114	0.00	6.75	Suzie Newtlet, Captain. A fearless pilot always butting heads with her superiors.
 114	7.90	11.60	"As the L4 squadron's ace, the name ""Bronco"" Newtlet"
 114	11.60	15.45	is famous to every Valkyrie pilot.
 115	0.70	4.10	Cat Coe, command code check. Tom, OK?
@@ -549,7 +549,7 @@ clip	start	end	english
 138	15.50	19.70	Thank you, sir. ...You never even noticed me covering you.
 139	0.55	4.35	1014-0900. Beginning the briefing.
 140	0.30	5.80	Let me introduce them. Assigned to the 727th VF-X Squadron as of today:
-140	5.80	9.80	Warrant Officer Syun Tohma and 2nd Lt. Suzie Newtlet.
+140	5.80	9.80	2nd Lt. Syun Tohma and Captain Suzie Newtlet.
 141	0.30	4.20	Both were outstanding pilots in their Valkyrie squadrons.
 141	6.20	7.95	Pleased to meet you, Focker.
 141	8.60	9.98	Just Aegis is fine, Tohma.
@@ -1394,7 +1394,7 @@ clip	start	end	english
 319	4.68	9.58	Politics, war, what the big shots want... none of it matters to me.
 319	11.26	15.58	I'm just one soldier, fighting to stay alive.
 320	0.82	2.60	Hana, fold-out!
-320	2.90	4.28	Tonhughes, fold-out!
+320	2.90	4.28	Don Hughes, fold-out!
 321	0.76	2.68	Nadi, fold-out!
 321	3.08	4.60	Johnny, fold-out!
 321	5.58	8.40	Everyone here? Good. Mission start!
@@ -1407,10 +1407,10 @@ clip	start	end	english
 324	1.00	3.50	There it is! That's Ceres Base!
 324	4.10	8.40	Lucky it's unfinished. If it were done, we'd be Swiss cheese by now.
 324	9.50	13.58	We've detected a large energy generator inside Ceres Base.
-324	14.20	18.30	Hana, Tonhughes: get inside the base and destroy the energy generator.
+324	14.20	18.30	Hana, Don Hughes: get inside the base and destroy the energy generator.
 324	18.90	22.54	Nadi, Johnny: stand by outside and secure the escape route.
 324	22.90	24.00	Hana, roger!
-324	24.20	25.50	Tonhughes, roger!
+324	24.20	25.50	Don Hughes, roger!
 325	0.75	3.40	We split up inside the base. You ready?
 325	3.95	8.84	I've been through my own share of hell. Worry about yourself, not me.
 325	9.40	11.22	All right. Good answer.
@@ -1427,19 +1427,19 @@ clip	start	end	english
 329	2.32	3.96	What's it to you?
 329	4.45	6.46	Introduce me sometime.
 329	7.00	9.18	No way, you old geezer!
-330	0.00	2.54	Tonhughes here. Looks like I've found the spot.
-330	3.70	7.60	Cat Coe to Tonhughes. Heavy noise, so I'll keep this short.
+330	0.00	2.54	Don Hughes here. Looks like I've found the spot.
+330	3.70	7.60	Cat Coe to Don Hughes. Heavy noise, so I'll keep this short.
 330	8.40	13.28	Destroy the generator and the base's artificial gravity system shuts down.
 330	13.90	14.90	Meaning?
 330	16.20	18.80	Meaning go straight home after work.
-331	0.86	5.90	Tonhughes, once the generator's down, go back that way and exit at Gate D4.
+331	0.86	5.90	Don Hughes, once the generator's down, go back that way and exit at Gate D4.
 331	6.90	8.78	Nadi will secure your escape route.
 331	9.80	13.02	Hana, Nadi, Johnny: each of you exit by the nearest gate.
 331	14.00	15.96	Then clear out the enemy in the surrounding space.
 331	17.30	19.96	Well, finish your business and hurry on back.
 331	20.50	21.84	I'm heading home first.
-331	22.30	23.78	Tonhughes, roger.
-332	0.00	1.86	Tonhughes here. Found the generator!
+331	22.30	23.78	Don Hughes, roger.
+332	0.00	1.86	Don Hughes here. Found the generator!
 332	2.90	4.84	So, uh... how do I break it?
 332	6.30	9.50	Who knows? Just blow up everything in sight?
 332	10.10	12.46	Jeez, is this gonna work...?
@@ -1448,7 +1448,7 @@ clip	start	end	english
 333	10.70	13.32	You said it. Hang on, I'm coming!
 334	1.30	2.40	Wh-what the hell is that?!
 334	4.90	6.08	Nadi, what's wrong?!
-334	6.64	9.38	Hey, answer me! This is Tonhughes! Nadi!
+334	6.64	9.38	Hey, answer me! This is Don Hughes! Nadi!
 335	0.00	1.08	Mission complete.
 335	2.40	4.00	Good work. Well done.
 335	4.60	6.52	But Nadi...
