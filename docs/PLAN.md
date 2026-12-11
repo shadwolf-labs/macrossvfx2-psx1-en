@@ -17,3 +17,4 @@ Each phase ends with something you can see in the emulator. Test discs are alway
 - 2026-12-08 Release repository: https://github.com/shadwolf-labs/macrossvfx2-psx1-en (publish only when the user says so).
 - 2026-12-08 Names: the game's own English spellings wherever it prints them (SYUN TOHMA, SUZIE NEWTLET ...);
   otherwise the usual Macross romanizations.
+- 2026-12-10 The romanized-Japanese developer joke on the "Personal Data" screen is translated into English too.

@@ -21,5 +21,4 @@ Didn't work: memory-watch breakpoints on the CD hardware registers (Redux never 
 the first frame after a state load (set them at frame 30).
 Next: Whisper on all 414 clips with 3 models (running), merge; log clip numbers for every scene while walking
 the game; cut every Japanese picture into lines for the script sheet.
-For the user: the "Personal Data" screen has a developer joke written in romanized Japanese - translate it to
-English, or leave as is?
+Decided (user): translate the "Personal Data" joke lines too.

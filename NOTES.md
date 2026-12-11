@@ -72,6 +72,11 @@ developer UNiT (logos in DATA00/IMAGE000.TIX).
   scripts each frame) and $8001AE8C (index from $8008442C).
 - Clip numbers follow the story: story scene 1 = 1, 2, 3 (ch0), 22-25 (ch1); mission 1 briefing = 40-46 (one per
   page, Circle/NEXT cuts it short); mission 1 intro + play = 26, 27, 28 ... (log: Redux breakpoint at $8004E6EC, a0).
+- Request: $8001AADC(index, a1) puts the clip in the queue $80075654 (clips 0-21 = channel 0, short stock radio
+  calls?, only when nothing is queued; 22+ always). Stage code calls it with fixed numbers, e.g. MODULE01: 26, 27,
+  29, 30, 32-34, 36-39; MODULE02: 49-60; MODULE04: 95-105; MODULE07: 186-200; MODULE08: 219-236; MODULE11:
+  320-334; MODULE12: 346-360; MODULE14: 384-395; MODULE15: 404-408 (MODULE03/05/09/10/13 pass a variable).
+  Story scenes / briefings play through $8001AE8C (index from $8008442C).
 - Subtitles will hook here: clip index + time since start -> our text (like Macross Plus voicesubs).
 
 ## Pictures in the game
@@ -79,3 +84,19 @@ developer UNiT (logos in DATA00/IMAGE000.TIX).
   frame covers the left edge: keep text inside x 14..162 as the Japanese does. tools/tixput.py puts a PNG back into
   a TIX block with its own palette (round trip identical apart from two equal transparent entries).
 - Test t03: panel 1 of mission 1 in English (draft wording, CabinCondensed-Bold 13/11 px), checked in Redux.
+
+## Picture inventory: what has Japanese (2026-12-10, every TIX/TIM looked at; tools/tixgrey.py for pictures whose
+## palette is elsewhere, tools/tixblock.py renders single blocks)
+- Briefing text panels: DATA00/BRF/IMGMSNnn.TIX, the 176x194 4-bit blocks (44x194 in VRAM units): 35 panels in 13
+  files (MSN01 has 5, of which 2 placeholders "ミッションテキスト 4/5"). The 140x104 8-bit blocks are map pictures.
+- Plane descriptions: DATA00/IMAGE020.TIX blocks 191-209 (odd), 10 pictures 288x84 4-bit: Japanese blurb (left
+  ~140 px) + English ARMAMENT list (right). Plane name cards 171-189 are English.
+- Memory card messages: DATA00/IMAGE040.TIX blocks 7 and 9, 240x252 4-bit, one message per ~11.5 px line
+  (22 lines each; block 9 ends with "ダミー" filler lines).
+- Controller calibration: SYSTEM/ADJUST.TIX block 3 (240x252, ~20 lines).
+- "Personal Data" joke lines (romanized Japanese): DATA00/DEMO/DEMO00_2.TIX picture 0 (320x240 16-bit).
+- Trial-version leftovers, probably never shown: DATA00/IMAGE000.TIX "NOTICE!" text; SYSTEM/SOON.TIX
+  "1999 夏 発売予定 / 価格未定 / Coming Soon!!". Check whether the program ever loads SOON.TIX (name not in the
+  strings seen so far) before translating them.
+- No Japanese: story stills (DEMO, EYECATCH: name cards, news screen, files are English), gallery (SPECIAL*),
+  debriefing (DEBRF: English mission names), stage files (textures, English HUD font), MOD/TMD textures.
