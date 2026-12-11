@@ -11,8 +11,12 @@ developer UNiT (logos in DATA00/IMAGE000.TIX).
 - Layout: DATA00 (shared: menus, briefings BRF, debriefings DEBRF, story stills DEMO, eyecatches, SPECIAL gallery),
   DATA01-15 + DATA99 = one folder per stage {MODULE0n.BIN code overlay, IMAGE*.TIX, DEMO*.TOX, models, BGM*.PAC},
   MOD/ (player planes), SYSTEM/ (sound effects SE_A/B.PAC, ADJUST, SOON), VOICE.XA, OP.STR, INTMISON.STR.
-- Files probably opened by name (ISO directory) - not checked yet. Check for a program-side position table
-  before moving any file (Macross Plus had one).
+- Files are opened by name (CdSearchFile; libcd caches the ISO directory): no position table in the program
+  (checked 2026-12-10: no {position, size} pairs of any file in SLPS_022.37 or MODULE*.BIN). Proven in the game:
+  test disc t03 moved DATA00/BRF/IMGMSN01.TIX to the free sectors at the end and the briefing still loaded it.
+- Exception: SLPS_022.37 has a table of the stage code files (near file offset 0x72600: name, size, load address
+  and end address of each MODULEnn.BIN). tools/build_disc.py refuses a MODULE size change until that is handled.
+- tools/build_disc.py --all rebuilds a disc identical to the original (md5 of all 3 tracks match, 2026-12-10).
 
 ## Text = pictures again
 - Shift-JIS scan of every non-media file (tools/sjisruns.py -> work/sjisruns.txt): only the save title
@@ -43,3 +47,35 @@ developer UNiT (logos in DATA00/IMAGE000.TIX).
 - OP.STR (opening, stereo audio, 21,512 sectors) and INTMISON.STR (13,720 sectors, mono-channel 1) = FMV.
 - Tracks 2, 3: CD audio (songs/music? to listen).
 - BGM*.PAC: u32 count + {id, size} table, then VAB ("pBAV") + SEQs. DEMO*.TOX: unknown (scene scripts? motion?).
+
+## Emulator (2026-12-10)
+- tools/redux.py + tools/redux/drive.lua (from Macross Plus), plans in tools/redux/plans: boot.lua, walk1.lua (power-on
+  to mission 1), shots.lua (from a state: screenshots, presses, states), cdlog.lua (every CD command), bpstate.lua.
+  Redux runs with --bios us. Breakpoints set right after loading a state are lost: plans set them at frame 30.
+- States (captures/, not in git): walk1/title.sstate (title), walk1/brief01_start.sstate (difficulty menu, NOT the
+  briefing: press START), t01/story01.sstate (story scene 1 start, before mission 1's pictures load),
+  t01/brief01.sstate (mission 1 briefing, pictures already loaded).
+- tools/cdlog.py summarises a cdlog.lua log (seeks with file names, XA channel filters).
+- Boot order: Sony/PS logos, copyright, EMOTION/UNiT logos, English text crawl (AD2050...), OP.STR movie, title
+  (NEW GAME / LOAD GAME, then EASY/NORMAL/MANIAC), story scene (stills + voices), Aegis Focker "Personal Data"
+  screen, mission briefing (portraits + voices, then text panels with voice), FIGHTER SELECT (Japanese plane
+  text), NOW LOADING, mission intro (in-engine, radio portraits + voices), mission with radio voices.
+- The "Personal Data" history lines are a developer joke in romanized Japanese ("kono koro ha nani yatteta ka
+  wakaranai desu ... kono moji yometara daibu mazui desu yo!"), a picture. Translate or leave? (user)
+
+## Voices (VOICE.XA) - clip table found (2026-12-10)
+- VOICE.XA = 16 channels (file 1, channels 0-15, 37.8 kHz mono), each one long track of clips.
+- SLPS_022.37 $800772DC (file 0x66ADC): 414 entries {u8 channel, u8 0, u16 start s, u16 length s, u16 0};
+  covers every second of every channel. tools/voiceclips.py list -> work/voice_clips.tsv, cut -> work/audio/clips.
+- Player: $8004E690(name, table) opens; $8004E6EC(index) plays: seek VOICE.XA + start*150 - 37 sectors, Setfilter
+  (1, channel), ReadS, stop after `length` s. Called from $800194F4 (index from $80075654, set by the game/scene
+  scripts each frame) and $8001AE8C (index from $8008442C).
+- Clip numbers follow the story: story scene 1 = 1, 2, 3 (ch0), 22-25 (ch1); mission 1 briefing = 40-46 (one per
+  page, Circle/NEXT cuts it short); mission 1 intro + play = 26, 27, 28 ... (log: Redux breakpoint at $8004E6EC, a0).
+- Subtitles will hook here: clip index + time since start -> our text (like Macross Plus voicesubs).
+
+## Pictures in the game
+- Briefing panels (BRF/IMGMSNnn.TIX blocks 9, 11, 13 ...): 176x194, 16 greys, white on transparent black. The game's
+  frame covers the left edge: keep text inside x 14..162 as the Japanese does. tools/tixput.py puts a PNG back into
+  a TIX block with its own palette (round trip identical apart from two equal transparent entries).
+- Test t03: panel 1 of mission 1 in English (draft wording, CabinCondensed-Bold 13/11 px), checked in Redux.
