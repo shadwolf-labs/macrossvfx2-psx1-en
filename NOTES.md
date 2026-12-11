@@ -106,3 +106,12 @@ developer UNiT (logos in DATA00/IMAGE000.TIX).
   $801E0A30-$801FE600 (122 KB, just below the stack area), plus small pieces ($80078670 3.4 KB, $80086C50 4.4 KB,
   $801BF000 4 KB) and kernel-area gaps $800075E0-$8000FFFF (not to be trusted). Must be re-checked in every stage
   (bigger levels may use it) before the subtitle code/text goes there. States: mem1/select01, intro01, fly01.
+
+## Drawing hook candidates (2026-12-10, not built yet)
+- Frame end $8001A7D8(a0): DrawSync(-1) $8005692C, VSync(a0) $80055814, GsSwapDispBuff $8005ABC4, then
+  DrawOTag(buffer + 0x10490) at $8001A824 (buffer = word $80075664[GsGetActiveBuff $8005A9E4]). Replace that jal
+  with our routine: add the subtitle sprite, then DrawOTag. Checked: runs every frame in story scenes (60/s),
+  briefings, missions (~20/s); not during the select01 state (NOW LOADING screen).
+- DrawOTag = $80057984 (also called from $80056C00, library side). libgpu debug level byte $8007A2EE (0 in play):
+  its debug message strings (file 0x71D5C-0x71F38, $8008255C...) are printed only at level >= 2 -> room for
+  resident code, as Macross Plus (VARS/VON/SUBDRAW).
