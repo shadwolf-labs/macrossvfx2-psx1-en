@@ -51,3 +51,30 @@ Next: walk later missions (or save states) to check RAM and subtitles; title cre
 shadwolf-labs"; movies (OP.STR, INTMISON.STR) - speech?; staff roll; list of uncertain lines for the user.
 For the user: in flight the subtitle box covers part of the HUD (THRUST number, weapon list) while a line
 shows - keep the box (rule), or move flight lines higher without a box?
+
+## 2026-12-10 (night) Flight subtitles clear of the HUD; movie subtitles; title credit
+Finished:
+- Voice subtitles now laid out by the game at run time: on flight/3D screens up to 3 lines, 160 px wide, centred
+  between the THRUST meter and the weapon list (user's request); on other screens up to 2 lines, full width.
+  Box around the lines only.
+- Both movies subtitled: OP.STR (opening narration, 5 lines) and INTMISON.STR (mid-game movie, 15 lines),
+  script/en/movies.tsv. Drawn as 24-bit pixels into each movie frame (hook in the movie player).
+- Title credit "Translation by shadwolf-labs" at the bottom of the title screen (tools/titlepic.py).
+- Script spreadsheet has a Movies sheet. Staff roll checked: already in English (romanized) in the game.
+Checked: Redux - opening movie, title, story, briefing, flight (captures/t10, t12op), INTMISON via a test disc
+(captures/t12m); missions 2, 5, 10, 15 reached by jump (captures/jump*): subtitles show, the subtitle memory is
+never touched, deepest stack $801FE6E8 (5.8 KB above our block). DuckStation: flight/briefing (captures/ds10),
+INTMISON movie (captures/ds11m). Test disc to play: test_t12 (test_t12m_movietest = opening replaced by INTMISON,
+test only).
+Learned: title screen = 640 wide, background stretched; movies are 24-bit (the graphics chip can't draw there).
+Didn't work: memcheck against a rebuilt block after loading an older save state (state carries the old block).
+Next: user review (scenes in pairs per REVIEW_LOG rules); listen to the yellow (unsure) lines.
+For the user (decisions):
+1. Briefing talk: subtitles stay at the bottom; the green centre box is empty in the original during the talk.
+   Option: draw them inside the green box instead (bigger, centred). Recommendation: keep the bottom (consistent).
+2. Opening movie: the narration is subtitled even though the game's own small English text crawl is on screen.
+   Keep (recommended: the crawl is tiny and words differ) or drop.
+3. "VF-X Ravens!" at the end of the opening movie: may be part of the music; keep or drop?
+4. Unsure lines: 70 voice lines + 3 movie lines marked yellow in script/VFX2_script.xlsx - need a listen.
+5. Personal Data 2049 line: loose reading (barely legible in the original).
+6. Trial-version NOTICE picture (never shown in the retail game) left in Japanese.
