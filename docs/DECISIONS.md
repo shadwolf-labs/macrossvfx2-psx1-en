@@ -7,3 +7,7 @@
 | 2026-12-10 | Minor names/call signs spelled by us where no source (glossary "(ours)"); operators Eimi Clocks, Clara Calette from the web | consistency | edit docs/glossary.md + replace in script/en/voices.tsv |
 | 2026-12-10 | Subtitle cue limits: max 84 characters (2 lines of ~42), min 1.0 s, ASCII only | room on screen, font | re-split cues when the drawing code fixes the real line width |
 | 2026-12-10 | No subtitle for screams only (clip 355); in-mission clips get subtitles too | rule "subtitle all voiced speech" | - |
+| 2026-12-10 | Voice subtitles: code + all lines in a new file SYSTEM/SUBTITLE.BIN, loaded by the game's own reader into free RAM $801E1000 (hook in the module loader; reloaded if ever missing) | program file cannot grow (no room at the disc end to move it); one file, no per-stage work | tools/voicesubs.py; drop it from the build |
+| 2026-12-10 | Subtitle timing from the player's own "sectors read since clip start" counter, not a frame timer | follows the audio at any seek time / drive speed | - |
+| 2026-12-10 | Subtitle picture drawn through a borrowed VRAM strip (256,488 64x23): saved, used, restored in the GPU queue each frame | no VRAM area is free on every screen | TVX/TVY in tools/voicesubs.py |
+| 2026-12-10 | Subtitles at screen lines 200-222 (bottom), small font with outline, black box behind on every screen (also flight: the HUD's THRUST/weapon text is under the lines) | rule: box rather than moving when over the game's text | voicesubs.py: `bne t1, t5, BX_NO` line = no box in flight; or move SY for flight |

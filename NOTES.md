@@ -124,3 +124,18 @@ developer UNiT (logos in DATA00/IMAGE000.TIX).
 - DrawOTag = $80057984 (also called from $80056C00, library side). libgpu debug level byte $8007A2EE (0 in play):
   its debug message strings (file 0x71D5C-0x71F38, $8008255C...) are printed only at level >= 2 -> room for
   resident code, as Macross Plus (VARS/VON/SUBDRAW).
+
+## Voice subtitles (built 2026-12-10, tools/voicesubs.py; details in its docstring)
+- Player variables: state $8008422C (2 = playing), clip $80084260 (gp+0x14AC), sectors read since the clip's start
+  $8008427C (gp+0x14C8, updated from CdlGetlocP by the player's poll; zeroed at play). gp = $80082DB4.
+  Start position = start*150 - 37 sectors = the zero of our cut WAVs, so cue time * 150 compares directly.
+- Game file reader: $8004D9A0(path "\DIR\NAME;1", dest) -> size, synchronous; $8001A910(name, buf) builds the path;
+  $8001AA40(1) waits for the voice to stop. Module loader calls the reader at $80019424 (boot + every stage).
+- libgpu: DrawOTag $80057984, LoadImage $8005763C, StoreImage $8005769C (all queued), current DRAWENV copy $8007A2FC
+  (clip x,y,w,h, offset x,y): story (0,0), briefing (0,240)/(0,0), flight (160,120)/(160,360). All screens 320x240.
+- New file SYSTEM/SUBTITLE.BIN at $801E1000 (~104 KB, ends $801FA800; stack low point seen $801FE600).
+  tools/build_disc.py now adds new files (directory record + data at the end of the data track).
+- Pad: buffer $800842C0 {status, type, 2 button bytes}; read every frame at $8001894C (both ports). DuckStation
+  driver tools/ds_gdb.py (from Cosmowarrior Zero) writes buttons there; tools/ds_check.py = walk1 in DuckStation.
+- Checked in Redux (test_t08_subs, captures/t08): story 1, Personal Data, briefing, mission intro and flight lines
+  appear in time with the voices.

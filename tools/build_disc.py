@@ -7,6 +7,7 @@
 
 As a library: build(name, files={"/DATA00/IMAGE040.TIX": bytes, ...}, move=set()) -> path of the .cue
 
+- A new file (path not on the disc, in an existing folder) gets a directory record and goes to the end.
 - A replaced file that fits in its original sectors (or has free room after it) is written in place (rest of its
   last sector zeroed).
 - A file that grows (or is listed in move) goes into the unused sectors at the end of the data track (after
@@ -100,6 +101,32 @@ class Image:
         struct.pack_into(">I", s, o + 14, size)
         self.put(dsec, fix_form1(s))
 
+    def add_record(self, dsec, like, name, lba, size):
+        """Add a file record (name like "SUBTITLE.BIN") to the directory sector dsec, copying the date, flags and XA
+        fields of the record `like` (a sibling); records stay sorted by name and must fit the sector."""
+        s = self.raw(dsec)
+        sec = s[24:24 + 2048]
+        recs, pos = [], 0
+        while pos < 2048 and sec[pos]:
+            recs.append(bytes(sec[pos:pos + sec[pos]]))
+            pos += sec[pos]
+        tmpl = next(r for r in recs if r[33:33 + r[32]].split(b";")[0] == like.encode())
+        nm = (name.upper() + ";1").encode("ascii")
+        su = tmpl[33 + tmpl[32] + (1 - tmpl[32] % 2):]          # system use (XA) area of the sibling
+        r = bytearray(tmpl[:33]) + nm + (b"\x00" if len(nm) % 2 == 0 else b"") + su
+        r[0] = len(r)
+        r[32] = len(nm)
+        struct.pack_into("<I", r, 2, lba)
+        struct.pack_into(">I", r, 6, lba)
+        struct.pack_into("<I", r, 10, size)
+        struct.pack_into(">I", r, 14, size)
+        key = lambda x: (x[32] != 1 or x[33] > 1, x[33:33 + x[32]])   # "." and ".." first, then by name
+        recs = sorted(recs + [bytes(r)], key=key)
+        body = b"".join(recs)
+        assert len(body) <= 2048, "directory sector full"
+        s[24:24 + 2048] = body + bytes(2048 - len(body))
+        self.put(dsec, fix_form1(s))
+
     def write_file(self, lba, data):
         n = max(1, (len(data) + 2047) // 2048)
         for k in range(n):
@@ -138,6 +165,21 @@ def build(name, files=None, move=(), log=print):
         return lba + n <= free and all(q == path or l + k <= lba or l >= lba + n for q, (l, k) in used.items())
 
     # moved files first: a file may then grow into the sectors they leave free
+    for path in sorted(set(files) - set(recs)):   # new files: a record in an existing directory, data at the end
+        d, nm = path.rsplit("/", 1)
+        sib = sorted(p for p in recs if p.rsplit("/", 1)[0] == d)
+        if not sib:
+            raise SystemExit(f"{path}: new file in a directory without files")
+        data = files.pop(path)
+        n = (len(data) + 2047) // 2048
+        if free + n > end:
+            raise SystemExit(f"no room for {path} ({n} sectors, {end - free} free)")
+        img.write_file(free, data)
+        img.add_record(recs[sib[0]][0], sib[0].rsplit("/", 1)[1], nm, free, len(data))
+        used[path] = (free, n)
+        log(f"{path}: {len(data)} bytes, new file at {free}")
+        free += n
+    recs = img.records()
     for path in sorted(set(move)) + sorted(set(files) - set(move)):
         if path not in recs:
             raise SystemExit(f"{path}: no such file on the disc")
