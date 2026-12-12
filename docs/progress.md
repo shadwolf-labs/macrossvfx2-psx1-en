@@ -106,3 +106,13 @@ nothing left except two trial-version pictures the retail game never shows (NOTI
 Checked: test_t14 in Redux from story01.sstate (captures/t14pd): Personal Data screen shows the new 2049 line.
 test_t13 deleted (replaced).
 Next: user review of test_t14 (story scene 1 + Personal Data first).
+
+## 2026-12-11 Release 1.0 (user: "it looks excellent please push as v1.0")
+- Track 1 checked against Redump (libretro mirror of the Redump DAT): size, CRC, MD5, SHA-1 all match.
+- tools/release.py (from Macross Plus) builds the disc, patches Track 1 only (Tracks 2, 3 unchanged, checked), and
+  checks the patch reproduces the disc: identical to the reviewed test_t14. Patch 0.8 MB, work/release/.
+- Applied with the real Delta Patcher (tools/deltapatcher_test.ps1): result md5 d0fb3d02... = expected.
+- README with screenshots/ (title from captures/t13op, Personal Data from t14pd, others from t10 = same text
+  layout), pushed to github.com/shadwolf-labs/macrossvfx2-psx1-en, release v1.0.
+- Only the opening, story scene 1 and Personal Data were reviewed by the user before release; the rest was
+  checked by us in Redux/DuckStation (missions 1, 2, 5, 10, 15 by jump).
