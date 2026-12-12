@@ -116,3 +116,10 @@ Next: user review of test_t14 (story scene 1 + Personal Data first).
   layout), pushed to github.com/shadwolf-labs/macrossvfx2-psx1-en, release v1.0.
 - Only the opening, story scene 1 and Personal Data were reviewed by the user before release; the rest was
   checked by us in Redux/DuckStation (missions 1, 2, 5, 10, 15 by jump).
+
+## 2026-12-11 Cleanup after 1.0 (user: yes)
+Deleted (~8 GB): work/asr/hf + work/asr/venv (speech models; tools/asr_hf.py needs them reinstalled to run again),
+work/audio/xa (raw XA splits; tools/xasplit.py remakes them), test_t12m_movietest, work/release check copy and
+duplicate patch name, captures/ except the 21 save states, work/tixmont, work/tixgrey, work/test, work/titlepic*.png.
+Kept: original disc, test_t14 (= 1.0 disc), work/disc, work/audio/clips + movies, transcripts, work/tix/tims/pics,
+work/release (published patch + README.txt).
